@@ -1,20 +1,7 @@
 public class TicTacSpellogik {
     PlayerInput input = PlayerInput();
     PrintOut print = PrintOut();
-    TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols();
-
-    /*
-        gameStart()
-
-        gameMenu()
-
-        chooseSymbol() (Om man vill ha X el O)
-
-        checkWinner() (metod som kollar efter varje runda om man fått tre på rad)
-
-        if notWinner() (metod som kollar om man förlorar)
-
-        else if draw() (metod som kollar om det blev oavgjort)
+    
 
         playAgain()
      */
@@ -38,15 +25,18 @@ public class TicTacSpellogik {
         }
 
         public void gameStart(){
-
+            //???
+            checkWinner(); //Kanske en metod för spelaren och en för motståndaren. Får se hur vi bygger upp det.
         }
 
-        public char chooseSymbol(){ //Import enum? @_@
+        public char chooseSymbol(TicTacPlayerSymbols){ //Import enum? @_@ samt readChar från playerInput
             System.out.println("Would you like to play as 'X' or 'O'?");
             char playerSymbol = PlayerInput.readChar();
             if(playerSymbol == X){
+                System.out.println("You have chosen X!");
                 return playerSymbol;
             } else if (playerSymbol == O){
+                System.out.println("You have chosen O!");
                 return playerSymbol;
             } else {
                 System.out.println("Invalid input, please try again");
@@ -54,6 +44,19 @@ public class TicTacSpellogik {
             }
         }
 
+        /**
+         * Method to check if the player has three in row
+         * (or if the bot has 3 in row or it's a draw)
+         */
+        public void checkWinner(){
+            if(/*tre på rad*/){
 
+            }else if(/*Motståndare 3 på rad*/){
 
+            }else if(/*Kollar om det har blivit oavgjort */){
+            
+            }else {
+                continue;
+            }
+        }
 }
