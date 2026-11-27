@@ -3,9 +3,6 @@ public class TicTacSpellogik {
     PrintOut print = PrintOut();
     
 
-        playAgain()
-     */
-
         public void gameMenu(PlayerInput){
             //Import menu string choices from the class PrintOut
             int menuChoice = PlayerInput.readInt();
@@ -28,8 +25,9 @@ public class TicTacSpellogik {
             //???
             checkWinner(); //Kanske en metod för spelaren och en för motståndaren. Får se hur vi bygger upp det.
         }
-
-        public char chooseSymbol(TicTacPlayerSymbols){ //Import enum? @_@ samt readChar från playerInput
+//Enumesnamn namnFörReferensen = Enumesnamn.valueOf()
+TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
+        public String chooseSymbol(){ //Import enum? @_@ samt readChar från playerInput
             System.out.println("Would you like to play as 'X' or 'O'?");
             char playerSymbol = PlayerInput.readChar();
             if(playerSymbol == X){
@@ -58,5 +56,9 @@ public class TicTacSpellogik {
             }else {
                 continue;
             }
+        }
+
+        public void playAgain(){
+
         }
 }
