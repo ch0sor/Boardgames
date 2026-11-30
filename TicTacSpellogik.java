@@ -87,6 +87,21 @@ public class TicTacSpellogik {
 ___________________________________________
 
 
+        public checkWinner(){
+
+    for(int i = 0; i < 3; i++) {
+        // Check rows
+        if (ticBoard.boardSize[i][0] != ' ' && ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2]) {
+            System.out.println("Player " + ticBoard.boardSize[i][0] + " wins!");
+            return;
+        }
+        // Check columns
+        if (ticBoard.boardSize[0][i] != ' ' && ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]) {
+            System.out.println("Player " + ticBoard.boardSize[0][i] + " wins!");
+            return;
+        }
+    }
+}
 
 
 
