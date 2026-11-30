@@ -2,6 +2,7 @@ public class TicTacSpellogik {
     PlayerInput input = PlayerInput();
     PrintOut print = PrintOut();
     
+    Tictacboard ticBoard = new Tictacboard();
 
         public void gameMenu(PlayerInput){
             //Import menu string choices from the class PrintOut
@@ -21,12 +22,17 @@ public class TicTacSpellogik {
             }
         }
         
-        /**
-         * startar spelet
-         */
+       
         public void gameStart(){
-            //???
-            checkWinner(); //Kanske en metod för spelaren och en för motståndaren. Får se hur vi bygger upp det.
+            chooseSymbol();
+            ticBoard.startingBoardState();
+            //String import print.board (Show the board)
+            //String import: Ask where player wants to put their symbol (from the visual board with numbers on each spot,
+            //the a scanner to get the Int input)
+            ticBoard.placePiece();
+            //String import print.currentBoard(?) print out an updated version of the board with the latest play
+            checkWinner(); 
+            //Kanske en metod för spelaren och en för motståndaren. Får se hur vi bygger upp det.
         }
 //Enumesnamn namnFörReferensen = Enumesnamn.valueOf()
 TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
