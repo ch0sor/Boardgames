@@ -3,6 +3,7 @@ public class TicTacSpellogik {
     PrintOut print = new PrintOut();
     Player player = new Player();
     Tictacboard ticBoard = new Tictacboard();
+    AiOpponent opponent = new AiOpponent();
 
         public void welcomeToTicTac(Player name){
             print.welcomeMessage();
@@ -35,21 +36,20 @@ public class TicTacSpellogik {
        
         public boolean gameStart(){ 
 
-            boolean notWinner = true;
+            boolean playAgain = true;
 
             chooseSymbol();
             ticBoard.startingBoardState();
             
-            while(true){//forloop?
-            
+            while(playAgain){//forloop?
+                playSingleRound();
+                
             //String import print.board (Show the board)
             //String import: Ask where player wants to put their symbol (from the visual board with numbers on each spot,
             //the a scanner to get the Int input)
-            ticBoard.placePiece();
             //String import print.currentBoard(?) print out an updated version of the board with the latest play
-            checkWinner(); 
-            //Kanske en metod för spelaren och en för motståndaren. Får se hur vi bygger upp det.
-        }
+            
+            }
 
     //Enumsnamn namnFörReferensen = Enumesnamn.valueOf()
     TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
@@ -96,7 +96,7 @@ ___________________________________________
      * 
      * And if there is a draw
      */
-    public String checkWinner(){
+    public Character checkWinner(){
         
         for(int i = 0; i < 3; i++) {
             // Check rows
@@ -151,19 +151,34 @@ ___________________________________________
         }
 }
 
-        public void playSingleRound(){
-           String winner = null;
-           while(winner == null){
-            ticBoard.placePiece();
-            winner = checkWinner();
+        public void playSingleRound(){ 
+            //Boarden ska skrivas ut med uppdaterade spelplaceringarna
+            //readInt, läsa spelarens input och skicka det till boarden?
+            //
+            String winner = null;
+           
+            while(winner == null){
+                ticBoard.placePiece();
+                winner = checkWinner();
 
+                if(winner != null){
+                    break; 
+                }
+
+            opponent.PlacePiece(); // Method to handle the opponent's move
+            // SEPERAT LOGIK FÖR OPPONENT? 
+            checkWinner(); // Check for a winner after the opponent's move
+        }
+
+           /* DOUBLE CODE
             if (winner != null){
                 if (winner.equals("X") || winner.equals("O")){
-                    System.out.println("Player " + winner + " wins!");
+                    System.out.println(winner + " wins!");
                 } else {
-                    System.out.println(winner); // This will print the draw message
+                    System.out.println(print.drawMessage()); // This will print the draw message
                 }
             }
+            */
         }
 
 }
