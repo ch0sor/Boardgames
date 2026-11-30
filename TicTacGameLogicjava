@@ -11,7 +11,7 @@ public class TicTacSpellogik {
                     //Game rules, imported from PrintOut
                 case 2:
                     //Game choices(?)/start tic-tac-toe
-                    //gameStart();
+                    gameStart();
                 case 3:
                     //(start other game)
                 case 4:
@@ -20,7 +20,10 @@ public class TicTacSpellogik {
                     //close game-method from this class
             }
         }
-
+        
+        /**
+         * startar spelet
+         */
         public void gameStart(){
             //???
             checkWinner(); //Kanske en metod för spelaren och en för motståndaren. Får se hur vi bygger upp det.
@@ -61,4 +64,13 @@ TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
         public void playAgain(){
 
         }
+
+
+
+___________________________________________
+
+
+
+
+
 }
