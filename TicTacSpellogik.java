@@ -1,11 +1,7 @@
 public class TicTacSpellogik {
     PlayerInput input = new PlayerInput();
     PrintOut print = new PrintOut();
-<<<<<<< HEAD
-    
-=======
     Player player = new Player();
->>>>>>> f640c02e9b3602a68bb4157cf20625a007f0c7db
     Tictacboard ticBoard = new Tictacboard();
     AiOpponent opponent = new AiOpponent();
 
