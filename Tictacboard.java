@@ -4,7 +4,9 @@ public class Tictacboard extends Board{
         super(3,3);
     }
 
-    // Method to initialize the Tic Tac Toe board with empty spaces
+    /**
+     * Method to initialize the Tic Tac Toe board with empty spaces
+    */
     @Override 
     void startingBoardState() {
         for(int i = 0; i < boardRows; i++) {
@@ -15,7 +17,9 @@ public class Tictacboard extends Board{
         
     }
 
-    // Method to place a piece on the board if the move is valid
+    /** 
+    *Method to place a piece on the board if the move is valid
+    */
     @Override
     void placePiece(int row, int col, char piece) {
         if (isPiecePlacedValid(row, col)) {
@@ -29,3 +33,4 @@ public class Tictacboard extends Board{
         return row >= 0 && row < boardRows && col >= 0 && col < boardColumns && boardSize[row][col] == ' ';
     }
 }
+    

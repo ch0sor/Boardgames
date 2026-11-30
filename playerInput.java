@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class playerInput{
+public class PlayerInput{
 
     private final Scanner scanner = new Scanner(System.in);
 
