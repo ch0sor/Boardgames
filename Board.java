@@ -1,14 +1,14 @@
 abstract class Board {
     // Rows and columns of the board
-    int arrayRows;
-    int arrayColumn;
+    int boardRows;
+    int boardColumns;
 
     // 2D / Multi-dimensional array to represent the board
-    String[][] boardSize = new String[arrayRows][arrayColumn];
+    char[][] boardSize = new char[boardRows][boardColumns];
 
-    Board(int arrayRows, int arrayColumn) {
-        this.arrayRows = arrayRows;
-        this.arrayColumn = arrayColumn;
+    Board(int boardRows, int boardColumns) {
+        this.boardRows = boardRows;
+        this.boardColumns = boardColumns;
     }
 
     // Abstract method to be implemented by subclasses for initializing the board state
