@@ -14,4 +14,18 @@ public class Tictacboard extends Board{
         }
         
     }
+
+    // Method to place a piece on the board if the move is valid
+    @Override
+    void placePiece(int row, int col, char piece) {
+        if (isPiecePlacedValid(row, col)) {
+            boardSize[row][col] = piece;
+        }
+    }
+
+    // Method to check if a piece can be placed at a given position (within bounds and on an empty cell)
+    boolean isPiecePlacedValid(int row, int col) {
+        // Check if the piece can be placed within the bounds of the board and if the cell is empty
+        return row >= 0 && row < boardRows && col >= 0 && col < boardColumns && boardSize[row][col] == ' ';
+    }
 }

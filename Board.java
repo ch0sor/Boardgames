@@ -13,4 +13,8 @@ abstract class Board {
 
     // Abstract method to be implemented by subclasses for initializing the board state
     abstract void startingBoardState();
+
+    // Need a method to make it able to place a piece on the board
+
+    abstract void placePiece(int row, int col, char piece);
 }
