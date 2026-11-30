@@ -1,6 +1,6 @@
 public class TicTacSpellogik {
-    PlayerInput input = PlayerInput();
-    PrintOut print = PrintOut();
+    PlayerInput input = new PlayerInput();
+    PrintOut print = new PrintOut();
     
     Tictacboard ticBoard = new Tictacboard();
 
