@@ -34,8 +34,8 @@ public class TicTacSpellogik {
             checkWinner(); 
             //Kanske en metod för spelaren och en för motståndaren. Får se hur vi bygger upp det.
         }
-//Enumesnamn namnFörReferensen = Enumesnamn.valueOf()
-TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
+    //Enumesnamn namnFörReferensen = Enumesnamn.valueOf()
+    TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
         public String chooseSymbol(){ //Import enum? @_@ samt readChar från playerInput
             System.out.println("Would you like to play as 'X' or 'O'?");
             char playerSymbol = PlayerInput.readChar();
@@ -56,7 +56,7 @@ TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
          * (or if the bot has 3 in row or it's a draw)
          */
         public void checkWinner(){
-            if(/*tre på rad*/){
+            if(/*spelaren tre på rad*/){
 
             }else if(/*Motståndare 3 på rad*/){
 
