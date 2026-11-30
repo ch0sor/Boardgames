@@ -9,7 +9,7 @@ public class TicTacSpellogik {
             int menuChoice = PlayerInput.readInt();
             switch(menuChoice){ //import int reader from PlayerInput, import before?
                 case 1:
-                    //Game rules, imported from PrintOut
+                    //Game rules, imported from PrintOut, valmöjlighet att återgå till menyn efteråt (ELLER valmöjlighet att se instruktionerna INNAN spelet startas)
                 case 2:
                     //Game choices(?)/start tic-tac-toe
                     gameStart();
@@ -18,7 +18,7 @@ public class TicTacSpellogik {
                 case 4:
                     //Learn about the creators
                 case 5:
-                    //close game-method from this class
+                    //close game
             }
         }
         
@@ -68,6 +68,17 @@ TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
         }
 
         public void playAgain(){
+                System.out.println("Do you want to play again?" + 
+                \n "Y or N")
+                String answer = input.readString();
+                if(answer == "y" || "yes"){
+
+                } else if (answer == "n" || "no"){
+
+                } else {
+                    System.out.println("Invalid input, please try again")
+                    playAgain();
+                }
 
         }
 
