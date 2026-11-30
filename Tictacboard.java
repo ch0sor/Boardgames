@@ -9,7 +9,7 @@ public class Tictacboard extends Board{
     void startingBoardState() {
         for(int i = 0; i < boardRows; i++) {
             for(int j = 0; j < boardColumns; j++) {
-                boardSize[i][j] = ' ';
+                boardSize[i][j] = ' '; // Symbols.EMPTY
             }
         }
         

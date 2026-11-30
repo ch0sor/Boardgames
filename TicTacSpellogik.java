@@ -1,31 +1,47 @@
 public class TicTacSpellogik {
-    PlayerInput input = PlayerInput();
-    PrintOut print = PrintOut();
-    
+    PlayerInput input = new PlayerInput();
+    PrintOut print = new PrintOut();
+    Player player = new Player();
     Tictacboard ticBoard = new Tictacboard();
 
-        public void gameMenu(PlayerInput){
-            //Import menu string choices from the class PrintOut
-            int menuChoice = PlayerInput.readInt();
+        public void welcomeToTicTac(Player name){
+            print.welcomeMessage();
+            System.out.println("Who is playing today?");
+            name = input.readName();
+        }
+
+        /**
+         * The holder of all Logic
+         */
+        public void gameMenu(input){
+            print.personalWelcome(); //A personal welcome to the player using the given name in welcomeToTicTac
+            print.menuOptions(); //Tells the choices
+            int menuChoice = input.readInt();
             switch(menuChoice){ //import int reader from PlayerInput, import before?
                 case 1:
-                    //Game rules, imported from PrintOut, valmöjlighet att återgå till menyn efteråt (ELLER valmöjlighet att se instruktionerna INNAN spelet startas)
+                    print.gameRules();
                 case 2:
-                    //Game choices(?)/start tic-tac-toe
                     gameStart();
                 case 3:
-                    //(start other game)
+                    //(start other game) ((demo in progress easter egg)) CEWL!
                 case 4:
-                    //Learn about the creators
+                    print.creatorinfo();
                 case 5:
-                    //close game
+                    print.exitMessage();
+                    break;
             }
         }
         
        
-        public void gameStart(){
+        public boolean gameStart(){ 
+
+            boolean notWinner = true;
+
             chooseSymbol();
             ticBoard.startingBoardState();
+            
+            while(true){//forloop?
+            
             //String import print.board (Show the board)
             //String import: Ask where player wants to put their symbol (from the visual board with numbers on each spot,
             //the a scanner to get the Int input)
@@ -34,7 +50,8 @@ public class TicTacSpellogik {
             checkWinner(); 
             //Kanske en metod för spelaren och en för motståndaren. Får se hur vi bygger upp det.
         }
-    //Enumesnamn namnFörReferensen = Enumesnamn.valueOf()
+
+    //Enumsnamn namnFörReferensen = Enumesnamn.valueOf()
     TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
         public String chooseSymbol(){ //Import enum? @_@ samt readChar från playerInput
             System.out.println("Would you like to play as 'X' or 'O'?");
@@ -51,21 +68,6 @@ public class TicTacSpellogik {
             }
         }
 
-        /**
-         * Method to check if the player has three in row
-         * (or if the bot has 3 in row or it's a draw)
-         */
-        public void checkWinner(){
-            if(/*spelaren tre på rad*/){
-
-            }else if(/*Motståndare 3 på rad*/){
-
-            }else if(/*Kollar om det har blivit oavgjort */){
-            
-            }else {
-                continue;
-            }
-        }
 
         public void playAgain(){
                 System.out.println("Do you want to play again?" + 
@@ -149,6 +151,19 @@ ___________________________________________
         }
 }
 
+        public void playSingleRound(){
+           String winner = null;
+           while(winner == null){
+            ticBoard.placePiece();
+            winner = checkWinner();
 
+            if (winner != null){
+                if (winner.equals("X") || winner.equals("O")){
+                    System.out.println("Player " + winner + " wins!");
+                } else {
+                    System.out.println(winner); // This will print the draw message
+                }
+            }
+        }
 
 }
