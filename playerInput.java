@@ -25,7 +25,7 @@ public class playerInput{
             if (input.length() == 1) {
                 return input.charAt(0);
             } else {
-                System.out.println("Invalid input. Please enter a single character.");
+                System.out.println("Invalid input. Please enter X or O.");
             }
         }
     }
