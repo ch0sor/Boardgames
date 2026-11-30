@@ -86,21 +86,67 @@ public class TicTacSpellogik {
 
 ___________________________________________
 
+    /**
+     * Checks if there is three in a row;
+     * - Horizontally
+     * - Vertically
+     * - Diagonally
+     * 
+     * And if there is a draw
+     */
+    public String checkWinner(){
+        
+        for(int i = 0; i < 3; i++) {
+            // Check rows
+            if (ticBoard.boardSize[i][0] != ' ' && // Symbol.EMPTY ?
+                ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && 
+                ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2]) {
+                
+                return ticBoard.boardSize[i][0]; // Return the winning symbol
+            }
+            // Check columns
+            if (ticBoard.boardSize[0][i] != ' ' && // Symbol.EMPTY ?
+                ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
+                ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]) {
+                
+                return ticBoard.boardSize[0][i]; // Return the winning symbol
+            }
 
-        public checkWinner(){
+            // Check diagonals
+            if (ticBoard.boardSize[0][0] != ' ' && // Symbol.EMPTY ?
+                ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
+                ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2]) {
+                
+                return ticBoard.boardSize[0][0]; // Return the winning symbol
+            }
+            if (ticBoard.boardSize[0][2] != ' ' && // Symbol.EMPTY ?
+                ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
+                ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
+                
+                return ticBoard.boardSize[0][2]; // Return the winning symbol
+                //Needs to check what the player is playing after checking the winning symbol
+                //if(playerSymbol == true) ?
+            }
 
-    for(int i = 0; i < 3; i++) {
-        // Check rows
-        if (ticBoard.boardSize[i][0] != ' ' && ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2]) {
-            System.out.println("Player " + ticBoard.boardSize[i][0] + " wins!");
-            return;
+            // Check for draw
+            boolean isDraw = true;
+
+            for (int l = 0; l < 3; l++) {
+                for (int j = 0; j < 3; j++) {
+                    if (ticBoard.boardSize[l][j] == ' ') { // Symbol.EMPTY ?
+                        isDraw = false;
+                        break;
+                    }
+                }
+            }
+            
+            if (isDraw){
+                return PrintOut.drawMessage(); // Return a draw message
+            }
+
+            return null; // No winner or draw yet
+
         }
-        // Check columns
-        if (ticBoard.boardSize[0][i] != ' ' && ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]) {
-            System.out.println("Player " + ticBoard.boardSize[0][i] + " wins!");
-            return;
-        }
-    }
 }
 
 
