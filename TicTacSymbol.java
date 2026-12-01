@@ -1,6 +1,8 @@
 public enum TicTacSymbol {
     X,
     O,
-    EMPTY;
+    E;
 
+    //E = empty
+    
 }

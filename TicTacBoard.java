@@ -1,6 +1,7 @@
-public class Tictacboard extends Board{
+public class TicTacBoard extends Board{
 
-    Tictacboard() {
+
+    TicTacBoard() {
         super(3,3);
     }
 
@@ -21,9 +22,9 @@ public class Tictacboard extends Board{
     *Method to place a piece on the board if the move is valid
     */
     @Override
-    void placePiece(int row, int col, char piece) {
+    void placePiece(int row, int col, TicTacSymbol symbol) { //Något här stämmer ej MVH Cajsa
         if (isPiecePlacedValid(row, col)) {
-            boardSize[row][col] = piece;
+            boardSize[row][col] = symbol;
         }
     }
 
