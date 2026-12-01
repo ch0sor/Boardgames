@@ -1,4 +1,4 @@
-public class TicTacSpellogik {
+public class TicTacGameLogic {
     PlayerInput input = new PlayerInput();
     PrintOut print = new PrintOut();
     Player player = new Player();
