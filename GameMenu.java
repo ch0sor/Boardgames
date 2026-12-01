@@ -1,9 +1,15 @@
 public class GameMenu {
-    
-    public void welcomeToTicTac(Player name){
-            print.welcomeMessage();
-            System.out.println("Who is playing today?");
-            name = input.readName();
+    PlayerInput input = new PlayerInput();
+    PrintOut print = new PrintOut();
+    Player player = new Player();
+    Tictacboard ticBoard = new Tictacboard();
+    AiOpponent opponent = new AiOpponent();
+
+
+        public void welcomeToTicTac(Player name){
+                print.welcomeMessage();
+                System.out.println("Who is playing today?");
+                name = input.readName();
         }
 
         /**
@@ -28,4 +34,21 @@ public class GameMenu {
             }
         }
 
+        public void playAgain(){
+            System.out.println("Do you want to play again?" + 
+            \n "Y or N")
+            String answer = input.readString();
+                
+            if(answer == "y" || "yes"){
+
+            } else if (answer == "n" || "no"){
+
+            } else {
+                System.out.println("Invalid input, please try again")
+                playAgain();
+            }
+
+        }
+
+        
 }
