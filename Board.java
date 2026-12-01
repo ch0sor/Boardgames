@@ -16,5 +16,5 @@ abstract class Board {
 
     // Need a method to make it able to place a piece on the board
 
-    abstract void placePiece(int row, int col, char piece);
+    abstract void placePiece(int row, int col, TicTacSymbol symbol);
 }

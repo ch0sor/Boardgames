@@ -1,6 +1,5 @@
 public class TicTacBoard extends Board{
 
-
     TicTacBoard() {
         super(3,3);
     }
