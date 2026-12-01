@@ -1,50 +1,51 @@
 public class GameMenu {
     PlayerInput input = new PlayerInput();
-    PrintOut print = new PrintOut();
-    Player player = new Player();
-    Tictacboard ticBoard = new Tictacboard();
-    AiOpponent opponent = new AiOpponent();
+    // PrintOut print = new PrintOut();
+    Player player = new Player("Test", TicTacSymbol.O);
+    TicTacBoard ticBoard = new TicTacBoard();
+    Opponent opponent = new Opponent("Test", TicTacSymbol.X);
+    TicTacGameLogic ticLogic = new TicTacGameLogic();
 
 
         public void welcomeToTicTac(Player name){
-                print.welcomeMessage();
+                // print.welcomeMessage();
                 System.out.println("Who is playing today?");
-                name = input.readName();
+                // name = input.readName();
         }
 
         /**
          * The holder of all Logic
          */
-        public void gameMenu(input){
-            print.personalWelcome(); //A personal welcome to the player using the given name in welcomeToTicTac
-            print.menuOptions(); //Tells the choices
+        public void gameMenu(PlayerInput input){
+            // print.personalWelcome(); //A personal welcome to the player using the given name in welcomeToTicTac
+            // print.menuOptions(); //Tells the choices
             int menuChoice = input.readInt();
             switch(menuChoice){ //import int reader from PlayerInput, import before?
                 case 1:
-                    print.gameRules();
+                    // print.gameRules();
                 case 2:
-                    gameStart();
+                    ticLogic.gameStart();
                 case 3:
                     //(start other game) ((demo in progress easter egg)) CEWL!
                 case 4:
-                    print.creatorinfo();
+                    // print.creatorinfo();
                 case 5:
-                    print.exitMessage();
+                    // print.exitMessage();
                     break;
             }
         }
 
         public void playAgain(){
             System.out.println("Do you want to play again?" + 
-            \n "Y or N")
+            "\n Y or N");
             String answer = input.readString();
                 
-            if(answer == "y" || "yes"){
+            if(answer.equals("y") || answer.equals("yes")){
 
-            } else if (answer == "n" || "no"){
+            } else if (answer.equals("n") || answer.equals("no")){
 
             } else {
-                System.out.println("Invalid input, please try again")
+                System.out.println("Invalid input, please try again");
                 playAgain();
             }
 

@@ -10,11 +10,12 @@ import java.util.Random;
  * spaces on the game board.
  */
 public class Opponent extends Player {
+    
 
     private Random random;
 
     // Constructor
-    public Opponent(String name, Symbol symbol) {
+    public Opponent(String name, TicTacSymbol symbol) {
         super(name, symbol);
         random = new Random();
     }

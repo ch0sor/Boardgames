@@ -1,9 +1,10 @@
 public class TicTacGameLogic {
     PlayerInput input = new PlayerInput();
-    PrintOut print = new PrintOut();
-    Player player = new Player();
-    Tictacboard ticBoard = new Tictacboard();
-    AiOpponent opponent = new AiOpponent();
+    // PrintOut print = new PrintOut();
+    Player player = new Player("Test", TicTacSymbol.O); //Temporära inputs
+    TicTacBoard ticBoard = new TicTacBoard();
+    Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
+    TicTacSymbol symbol = TicTacSymbol.valueOf(input.readChar);
 
 
         public boolean gameStart(){ 
@@ -23,16 +24,15 @@ public class TicTacGameLogic {
         }
 
         //Enumsnamn namnFörReferensen = Enumesnamn.valueOf()
-        TicTacPlayerSymbols playerSymbol = TicTacPlayerSymbols.valueOf();
-        public String chooseSymbol(){ //Import enum? @_@ samt readChar från playerInput
+        public char chooseSymbol(){ //Import enum? @_@ samt readChar från playerInput
             System.out.println("Would you like to play as 'X' or 'O'?");
-            char playerSymbol = PlayerInput.readChar();
-            if(playerSymbol == X){
+            char symbol = input.readChar();
+            if(symbol == TicTacSymbol.X){
                 System.out.println("You have chosen X!");
-                return playerSymbol;
-            } else if (playerSymbol == O){
+                return symbol;
+            } else if (symbol.equals(char)){
                 System.out.println("You have chosen O!");
-                return playerSymbol;
+                return symbol;
             } else {
                 System.out.println("Invalid input, please try again");
             }
@@ -79,7 +79,7 @@ ___________________________________________
                     
                     return ticBoard.boardSize[0][2]; // Return the winning symbol
                     //Needs to check what the player is playing after checking the winning symbol
-                    //if(playerSymbol == true) ?
+                    //if symbol == true) ?
                 }
 
                 // Check for draw
@@ -95,7 +95,7 @@ ___________________________________________
                 }
             
                 if (isDraw){
-                    return PrintOut.drawMessage(); // Return a draw message
+                    // return PrintOut.drawMessage(); // Return a draw message
                 }
 
                 return null; // No winner or draw yet
@@ -111,7 +111,7 @@ ___________________________________________
             String winner = null;
            
             while(winner == null){
-                ticBoard.placePiece();
+                ticBoard.placePiece(2, 3, TicTacSymbol.X);
                 winner = checkWinner();
 
                 if(winner != null){
