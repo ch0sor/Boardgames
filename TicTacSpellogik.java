@@ -40,14 +40,14 @@ public class TicTacSpellogik {
 
 ___________________________________________
 
-    /**
-     * Checks if there is three in a row;
-     * - Horizontally
-     * - Vertically
-     * - Diagonally
-     * 
-     * And if there is a draw
-     */
+        /**
+         * Checks if there is three in a row;
+         * - Horizontally
+         * - Vertically
+         * - Diagonally
+         * 
+         * And if there is a draw
+         */
         public Character checkWinner(){
             for(int i = 0; i < 3; i++) {
             // Check rows
