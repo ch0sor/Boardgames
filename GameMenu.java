@@ -51,5 +51,11 @@ public class GameMenu {
 
         }
 
+        public void clearTerminal(){ //COpilot generated this, I think it works but not sure
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
+        }
+
+
         
 }
