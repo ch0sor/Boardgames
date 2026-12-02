@@ -44,6 +44,7 @@ public class PlayerInput{
     }
 
     public static TicTacSymbol fromInt(int index) {
+        System.out.println("Vill du spela som X eller O? \n 1 - X \n 2 - O"); // temporär print, fixa metod
         switch (index) {
             case 1:
                 return TicTacSymbol.X;

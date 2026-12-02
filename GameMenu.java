@@ -35,19 +35,21 @@ public class GameMenu {
             }
         }
 
-        public void playAgain(){
+        public boolean playAgain(){
             System.out.println("Do you want to play again?" + 
             "\n Y or N");
             String answer = input.readString();
                 
             if(answer.equals("y") || answer.equals("yes")){
-
+                return true;
             } else if (answer.equals("n") || answer.equals("no")){
-
+                return false;
             } else {
                 System.out.println("Invalid input, please try again");
                 playAgain();
-            }
+            } 
+            
+            return false;
 
         }
 
@@ -58,14 +60,10 @@ public class GameMenu {
             
             while(playAgain){
                 ticLogic.playSingleRound();
-                
-                //String import print.board (Show the board)
-                //String import: Ask where player wants to put their symbol (from the visual board with numbers on each spot,
-                //the a scanner to get the Int input)
-                //String import print.currentBoard(?) print out an updated version of the board with the latest play
+                playAgain();
                 
             }
 
-            return true;
+            return false;
         }
 }

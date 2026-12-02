@@ -7,10 +7,17 @@ public class TicTacGameLogic {
     TicTacSymbol symbol = PlayerInput.fromInt(input.readInt());
 
         
-        public int choosenSymbol(){ // ta emot TicTacSymbol.X eller .O för att bestämma vem som börjar
-            //returnerar en int som används i playSingleRound() för att bestämma vem som börjar
-            return 0;
-           
+        public int choosenSymbol(){ 
+            symbol = PlayerInput.fromInt(input.readInt());
+            if(symbol == TicTacSymbol.X){
+                player.setTicTacSymbol(TicTacSymbol.X);
+                opponent.setTicTacSymbol(TicTacSymbol.O);
+            } else {
+                player.setTicTacSymbol(TicTacSymbol.O);
+                opponent.setTicTacSymbol(TicTacSymbol.X);
+            } 
+
+           return 0; // Returnerar 0 för att indikera att metoden har körts klart. Kan ändras beroende på behov.
         }
 
         /**
@@ -24,7 +31,7 @@ public class TicTacGameLogic {
         public TicTacSymbol checkWinner(){
             for(int i = 0; i < 3; i++) {
             // Check rows
-                if (ticBoard.boardSize[i][0] != TicTacSymbol.E && // Symbol.EMPTY ?
+                if (ticBoard.boardSize[i][0] != TicTacSymbol.E && 
                     ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && 
                     ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2]) {
                 
@@ -32,7 +39,7 @@ public class TicTacGameLogic {
                 }
 
                 // Check columns
-                if (ticBoard.boardSize[0][i] != ' ' && // Symbol.EMPTY ?
+                if (ticBoard.boardSize[0][i] != TicTacSymbol.E && 
                     ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
                     ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]) {
                     
@@ -40,13 +47,13 @@ public class TicTacGameLogic {
                 }
 
                 // Check diagonals
-                if (ticBoard.boardSize[0][0] != ' ' && // Symbol.EMPTY ?
+                if (ticBoard.boardSize[0][0] != TicTacSymbol.E && 
                     ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2]) {
                     
                     return ticBoard.boardSize[0][0]; // Return the winning symbol
                 }
-                if (ticBoard.boardSize[0][2] != ' ' && // Symbol.EMPTY ?
+                if (ticBoard.boardSize[0][2] != TicTacSymbol.E &&
                     ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
                     
@@ -60,7 +67,7 @@ public class TicTacGameLogic {
 
                 for (int l = 0; l < 3; l++) {
                     for (int j = 0; j < 3; j++) {
-                        if (ticBoard.boardSize[l][j] == ' ') { // Symbol.EMPTY ?
+                        if (ticBoard.boardSize[l][j] == TicTacSymbol.E) {
                             isDraw = false;
                             break;
                         }
@@ -91,7 +98,7 @@ public class TicTacGameLogic {
                 }
 
                 opponent.PlacePiece(); // Method to handle the opponent's move
-                // SEPERAT LOGIK FÖR OPPONENT? 
+                
                 checkWinner(); // Check for a winner after the opponent's move
             }
 
