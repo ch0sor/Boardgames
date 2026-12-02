@@ -24,8 +24,10 @@ public class GameMenu {
                 case 1:
                     // print.gameRules();
                 case 2:
-                    gameStart();
-                    playAgain();
+                    do {
+                        gameStart();
+                    } while (playAgain());
+                    break;
                 case 3:
                     //(start other game) ((demo in progress easter egg)) CEWL!
                 case 4:
@@ -54,15 +56,20 @@ public class GameMenu {
 
         }
 
-        public boolean gameStart(){ 
+        public TicTacSymbol gameStart(){ 
 
-            boolean noWinner = true;
             ticBoard.startingBoardState();
-            
-            while(noWinner){
-                noWinner = ticLogic.playSingleRound();
-            }
-            return noWinner = false;
+            TicTacSymbol result;
+            do {
+                result = ticLogic.playSingleRound();
+            } while (result == null); 
 
+            if (result == TicTacSymbol.X || result == TicTacSymbol.O) {
+                System.out.println("Player " + result + " wins!");
+            } else {
+                System.out.println("It's a draw!");
+            }
+
+            return result;
         }
 }
