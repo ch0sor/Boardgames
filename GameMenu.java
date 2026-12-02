@@ -53,7 +53,7 @@ public class GameMenu {
 
         }
 
-<<<<<<< HEAD
+        
         public void clearTerminal(){ //COpilot generated this, I think it works but not sure
             System.out.print("\033[H\033[2J");
             System.out.flush();
@@ -61,7 +61,6 @@ public class GameMenu {
 
 
         
-=======
         public boolean gameStart(){ 
 
             boolean playAgain = true;
@@ -73,5 +72,4 @@ public class GameMenu {
             }
             return false;
         }
->>>>>>> origin/21-fix-bugs-i-spellogik
 }
