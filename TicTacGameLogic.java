@@ -29,7 +29,7 @@ public class TicTacGameLogic {
          * And if there is a draw
          */
         public TicTacSymbol checkWinner(){
-            for(int i = 0; i < 3; i++) {
+            for(int i = 0; i < 3;) {
             // Check rows
                 if (ticBoard.boardSize[i][0] != TicTacSymbol.E && 
                     ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && 
@@ -57,9 +57,7 @@ public class TicTacGameLogic {
                     ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
                     
-                    return ticBoard.boardSize[0][2]; // Return the winning symbol
-                    //Needs to check what the player is playing after checking the winning symbol
-                    //if symbol == true) ?
+                    return ticBoard.boardSize[0][2]; 
                 }
 
                 // Check for draw
@@ -88,10 +86,10 @@ public class TicTacGameLogic {
             print.boardCurrentState(); 
             // X places piece
             print.boardCurrentState();
-            checkwinner();
+            checkWinner();
             // O places piece
             print.boardCurrentState();
-            checkwinner();
+            checkWinner();
         }
 
 
