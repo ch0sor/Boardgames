@@ -8,7 +8,7 @@ public class TicTacGameLogic {
 
 
         public boolean gameStart(){ 
-            boolean playAgain = true;
+            boolean playAgain = true;   
             chooseSymbol();
             ticBoard.startingBoardState();
             
