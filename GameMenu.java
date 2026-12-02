@@ -25,6 +25,7 @@ public class GameMenu {
                     // print.gameRules();
                 case 2:
                     gameStart();
+                    playAgain();
                 case 3:
                     //(start other game) ((demo in progress easter egg)) CEWL!
                 case 4:
@@ -55,13 +56,13 @@ public class GameMenu {
 
         public boolean gameStart(){ 
 
-            boolean playAgain = true;
+            boolean noWinner = true;
             ticBoard.startingBoardState();
             
-            while(playAgain){
-                ticLogic.playSingleRound();
-                playAgain();
+            while(noWinner){
+                noWinner = ticLogic.playSingleRound();
             }
-            return false;
+            return noWinner = false;
+
         }
 }

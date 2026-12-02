@@ -29,13 +29,15 @@ public class TicTacGameLogic {
          * And if there is a draw
          */
         public TicTacSymbol checkWinner(){
+
+            TicTacSymbol result = null;
             for(int i = 0; i < 3;) {
             // Check rows
                 if (ticBoard.boardSize[i][0] != TicTacSymbol.E && 
                     ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && 
                     ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2]) {
                 
-                    return ticBoard.boardSize[i][0]; // Return the winning symbol
+                    return result = ticBoard.boardSize[i][0]; 
                 }
 
                 // Check columns
@@ -43,7 +45,7 @@ public class TicTacGameLogic {
                     ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
                     ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]) {
                     
-                    return ticBoard.boardSize[0][i]; // Return the winning symbol
+                    return result = ticBoard.boardSize[0][i]; 
                 }
 
                 // Check diagonals
@@ -51,14 +53,15 @@ public class TicTacGameLogic {
                     ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2]) {
                     
-                    return ticBoard.boardSize[0][0]; // Return the winning symbol
+                    return result = ticBoard.boardSize[0][0];
                 }
                 if (ticBoard.boardSize[0][2] != TicTacSymbol.E &&
                     ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
                     
-                    return ticBoard.boardSize[0][2]; 
+                    return result = ticBoard.boardSize[0][2]; 
                 }
+
 
                 // Check for draw
                 boolean isDraw = true;
@@ -82,7 +85,8 @@ public class TicTacGameLogic {
         }
 
 
-        public void playSingleRound(){ 
+        public boolean playSingleRound(){ 
+
             print.boardCurrentState(); 
             // X places piece
             print.boardCurrentState();
@@ -92,34 +96,6 @@ public class TicTacGameLogic {
             checkWinner();
         }
 
-
-
-        //     //Boarden ska skrivas ut med uppdaterade spelplaceringarna
-        //     //readInt, läsa spelarens input och skicka det till boarden?
-        //     Character winner = null;
-           
-        //     while(winner == null){
-        //         ticBoard.placePiece(2, 3, TicTacSymbol.X);
-        //         winner = checkWinner();
-
-        //         if(winner != null){
-        //             break; 
-        //         }
-
-        //         opponent.PlacePiece(); // Method to handle the opponent's move
-                
-        //         checkWinner(); // Check for a winner after the opponent's move
-        //     }
-
-        //    /* DOUBLE CODE
-        //     if (winner != null){
-        //         if (winner.equals("X") || winner.equals("O")){
-        //             System.out.println(winner + " wins!");
-        //         } else {
-        //             System.out.println(print.drawMessage()); // This will print the draw message
-        //         }
-        //     }
-        //     */
 }
 
 
