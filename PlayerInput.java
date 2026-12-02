@@ -43,4 +43,17 @@ public class PlayerInput{
         }
     }
 
+    public static TicTacSymbol fromInt(int index) {
+        switch (index) {
+            case 1:
+                return TicTacSymbol.X;
+            case 2:
+                return TicTacSymbol.O;
+            default:
+                throw new IllegalArgumentException("Invalid index for TicTacSymbol: " + index);
+        }
+        
+    
+    }
+
 }

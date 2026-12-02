@@ -4,7 +4,7 @@ public class TicTacGameLogic {
     Player player = new Player("Test", TicTacSymbol.O); //Temporära inputs
     TicTacBoard ticBoard = new TicTacBoard();
     Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
-    TicTacSymbol symbol = TicTacSymbol.valueOf(input.readChar); //THIS IS PROBLEM ALSO
+    TicTacSymbol symbol = PlayerInput.fromInt(input.readInt());
 
 
         public boolean gameStart(){ 
