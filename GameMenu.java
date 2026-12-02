@@ -24,7 +24,7 @@ public class GameMenu {
                 case 1:
                     // print.gameRules();
                 case 2:
-                    ticLogic.gameStart();
+                    gameStart();
                 case 3:
                     //(start other game) ((demo in progress easter egg)) CEWL!
                 case 4:
@@ -35,22 +35,25 @@ public class GameMenu {
             }
         }
 
-        public void playAgain(){
+        public boolean playAgain(){
             System.out.println("Do you want to play again?" + 
             "\n Y or N");
             String answer = input.readString();
                 
             if(answer.equals("y") || answer.equals("yes")){
-
+                return true;
             } else if (answer.equals("n") || answer.equals("no")){
-
+                return false;
             } else {
                 System.out.println("Invalid input, please try again");
                 playAgain();
-            }
+            } 
+
+            return false;
 
         }
 
+<<<<<<< HEAD
         public void clearTerminal(){ //COpilot generated this, I think it works but not sure
             System.out.print("\033[H\033[2J");
             System.out.flush();
@@ -58,4 +61,17 @@ public class GameMenu {
 
 
         
+=======
+        public boolean gameStart(){ 
+
+            boolean playAgain = true;
+            ticBoard.startingBoardState();
+            
+            while(playAgain){
+                ticLogic.playSingleRound();
+                playAgain();
+            }
+            return false;
+        }
+>>>>>>> origin/21-fix-bugs-i-spellogik
 }
