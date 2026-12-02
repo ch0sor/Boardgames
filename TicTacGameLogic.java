@@ -108,7 +108,7 @@ ___________________________________________
             //Boarden ska skrivas ut med uppdaterade spelplaceringarna
             //readInt, läsa spelarens input och skicka det till boarden?
             //
-            String winner = null;
+            Character winner = null;
            
             while(winner == null){
                 ticBoard.placePiece(2, 3, TicTacSymbol.X);
