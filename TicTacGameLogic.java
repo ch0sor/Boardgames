@@ -8,11 +8,11 @@ public class TicTacGameLogic {
 
 
         public boolean gameStart(){ 
+
             boolean playAgain = true;
-            chooseSymbol();
             ticBoard.startingBoardState();
             
-            while(playAgain){//forloop?
+            while(playAgain){
                 playSingleRound();
                 
                 //String import print.board (Show the board)
@@ -21,24 +21,16 @@ public class TicTacGameLogic {
                 //String import print.currentBoard(?) print out an updated version of the board with the latest play
                 
             }
+
+            return true;
         }
 
-        //Enumsnamn namnFörReferensen = Enumesnamn.valueOf()
-        public char chooseSymbol(){ //Import enum? @_@ samt readChar från playerInput
-            System.out.println("Would you like to play as 'X' or 'O'?");
-            char symbol = input.readChar();
-            if(symbol == TicTacSymbol.X){
-                System.out.println("You have chosen X!");
-                return symbol;
-            } else if (symbol.equals(char)){
-                System.out.println("You have chosen O!");
-                return symbol;
-            } else {
-                System.out.println("Invalid input, please try again");
-            }
-        }//DAMIAN FIX THIS!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-___________________________________________
+        
+        public int choosenSymbol(){ // ta emot TicTacSymbol.X eller .O för att bestämma vem som börjar
+            //returnerar en int som används i playSingleRound() för att bestämma vem som börjar
+            return 0;
+           
+        }
 
         /**
          * Checks if there is three in a row;
@@ -48,10 +40,10 @@ ___________________________________________
          * 
          * And if there is a draw
          */
-        public Character checkWinner(){
+        public TicTacSymbol checkWinner(){
             for(int i = 0; i < 3; i++) {
             // Check rows
-                if (ticBoard.boardSize[i][0] != ' ' && // Symbol.EMPTY ?
+                if (ticBoard.boardSize[i][0] != TicTacSymbol.E && // Symbol.EMPTY ?
                     ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && 
                     ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2]) {
                 
@@ -107,7 +99,6 @@ ___________________________________________
         public void playSingleRound(){ 
             //Boarden ska skrivas ut med uppdaterade spelplaceringarna
             //readInt, läsa spelarens input och skicka det till boarden?
-            //
             Character winner = null;
            
             while(winner == null){
