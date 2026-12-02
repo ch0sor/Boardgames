@@ -1,11 +1,11 @@
 public class Player{
 
     private String name;
-    private Symbol symbol;
+    private TicTacSymbol symbol;
     private int round;
 
 
-    public Player(String name, Symbol symbol) {
+    public Player(String name, TicTacSymbol symbol) {
         this.name = name;
         this.symbol = symbol;
         this.round = 0;
@@ -15,7 +15,7 @@ public class Player{
         return name;
     }
 
-    public String getSymbol() {
+    public TicTacSymbol getTicTacSymbol() {
         return symbol;
     }
 
@@ -32,7 +32,7 @@ public class Player{
         return name;
     }
 
-    public String setSymbol(Symbol symbol){
+    public TicTacSymbol setTicTacSymbol(TicTacSymbol symbol){
         this.symbol = symbol;
         return symbol;
     }
