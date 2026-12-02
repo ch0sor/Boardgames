@@ -51,5 +51,21 @@ public class GameMenu {
 
         }
 
-        
+        public boolean gameStart(){ 
+
+            boolean playAgain = true;
+            ticBoard.startingBoardState();
+            
+            while(playAgain){
+                ticLogic.playSingleRound();
+                
+                //String import print.board (Show the board)
+                //String import: Ask where player wants to put their symbol (from the visual board with numbers on each spot,
+                //the a scanner to get the Int input)
+                //String import print.currentBoard(?) print out an updated version of the board with the latest play
+                
+            }
+
+            return true;
+        }
 }

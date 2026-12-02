@@ -6,25 +6,6 @@ public class TicTacGameLogic {
     Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
     TicTacSymbol symbol = PlayerInput.fromInt(input.readInt());
 
-
-        public boolean gameStart(){ 
-
-            boolean playAgain = true;
-            ticBoard.startingBoardState();
-            
-            while(playAgain){
-                playSingleRound();
-                
-                //String import print.board (Show the board)
-                //String import: Ask where player wants to put their symbol (from the visual board with numbers on each spot,
-                //the a scanner to get the Int input)
-                //String import print.currentBoard(?) print out an updated version of the board with the latest play
-                
-            }
-
-            return true;
-        }
-
         
         public int choosenSymbol(){ // ta emot TicTacSymbol.X eller .O för att bestämma vem som börjar
             //returnerar en int som används i playSingleRound() för att bestämma vem som börjar
