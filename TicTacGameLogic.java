@@ -30,27 +30,28 @@ public class TicTacGameLogic {
          */
         public boolean checkWinner(){
             for(int i = 0; i < 3; i++) {
-                if (ticBoard.boardSize[i][0] != TicTacSymbol.E && 
+                if (ticBoard.boardSize[i][0] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
                     ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] &&
-                    ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2] &&
+                    ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2] ||
 	
-                    ticBoard.boardSize[0][i] != TicTacSymbol.E && 
+                    ticBoard.boardSize[0][i] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
                     ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
-                    ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i] &&
+                    ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i] ||
 
-                    ticBoard.boardSize[0][0] != TicTacSymbol.E && 
+                    ticBoard.boardSize[0][0] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
                     ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
-                    ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2] &&
+                    ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2] ||
 
-                    ticBoard.boardSize[0][2] != TicTacSymbol.E &&
+                    ticBoard.boardSize[0][2] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
                     ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
-                    
-                        
+                     
                     return true;
                 }
-
+                
             }
+            
+            return false;
 
             // }
             // for(int i = 0; i < 9;) {
