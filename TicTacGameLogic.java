@@ -28,33 +28,31 @@ public class TicTacGameLogic {
          * 
          * And if there is a draw
          */
-        public TicTacSymbol checkWinner(){
-                
-            switch (ticBoard.boardSize[0][0]) {
-                case X:
-                    if (ticBoard.boardSize[0][0] != TicTacSymbol.E && 
-                        ticBoard.boardSize[0][0] == ticBoard.boardSize[0][1] && 
-                        ticBoard.boardSize[0][1] == ticBoard.boardSize[0][2]) {
-                        return TicTacSymbol.X;
-                    }
-                    break;
-                case O:
-                    if (ticBoard.boardSize[0][0] != TicTacSymbol.E && 
-                        ticBoard.boardSize[0][0] == ticBoard.boardSize[0][1] && 
-                        ticBoard.boardSize[0][1] == ticBoard.boardSize[0][2]) {
-                        return TicTacSymbol.O;
-                    }
-                    break;
-                case E:
-                    if (ticBoard.boardSize[0][0] == TicTacSymbol.E){
+        public boolean checkWinner(){
+            for(int i = 0; i < 3; i++) {
+                if (ticBoard.boardSize[i][0] != TicTacSymbol.E && 
+                    ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] &&
+                    ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2] &&
+	
+                    ticBoard.boardSize[0][i] != TicTacSymbol.E && 
+                    ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
+                    ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i] &&
+
+                    ticBoard.boardSize[0][0] != TicTacSymbol.E && 
+                    ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
+                    ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2] &&
+
+                    ticBoard.boardSize[0][2] != TicTacSymbol.E &&
+                    ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
+                    ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
+                    
                         
-                        return TicTacSymbol.E;
-                    }
-                    break;
-                    default:
-                        break;
+                    return true;
+                }
 
             }
+
+            // }
             // for(int i = 0; i < 9;) {
             
             //     if (ticBoard.boardSize[i][0] != TicTacSymbol.E && 
@@ -104,7 +102,7 @@ public class TicTacGameLogic {
             //     }
 
             //     return null; // No winner or draw yet
-            return TicTacSymbol.E; // Return a default value if no winner or draw is found
+            // return TicTacSymbol.E; Return a default value if no winner or draw is found
         }
     
         public TicTacSymbol playSingleRound(){ 
@@ -116,6 +114,23 @@ public class TicTacGameLogic {
             // O places piece
             // print.boardCurrentState();
             checkWinner();
+        }
+
+        public boolean isFull(){
+            for (int i = 0; i < 9; i++){
+                    if (ticBoard.boardSize[i][0] == TicTacSymbol.E || 
+                        ticBoard.boardSize[i][1] == TicTacSymbol.E || 
+                        ticBoard.boardSize[i][2] == TicTacSymbol.E) {
+                        return false; 
+                    }
+                    if (ticBoard.boardSize[0][i] == TicTacSymbol.E || 
+                        ticBoard.boardSize[1][i] == TicTacSymbol.E || 
+                        ticBoard.boardSize[2][i] == TicTacSymbol.E) {
+                        return false; 
+                    }
+                }
+
+            return true; // All cells are filled
         }
     }
 
