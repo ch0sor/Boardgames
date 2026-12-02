@@ -85,32 +85,43 @@ public class TicTacGameLogic {
 
 
         public void playSingleRound(){ 
-            //Boarden ska skrivas ut med uppdaterade spelplaceringarna
-            //readInt, läsa spelarens input och skicka det till boarden?
-            Character winner = null;
-           
-            while(winner == null){
-                ticBoard.placePiece(2, 3, TicTacSymbol.X);
-                winner = checkWinner();
-
-                if(winner != null){
-                    break; 
-                }
-
-                opponent.PlacePiece(); // Method to handle the opponent's move
-                
-                checkWinner(); // Check for a winner after the opponent's move
-            }
-
-           /* DOUBLE CODE
-            if (winner != null){
-                if (winner.equals("X") || winner.equals("O")){
-                    System.out.println(winner + " wins!");
-                } else {
-                    System.out.println(print.drawMessage()); // This will print the draw message
-                }
-            }
-            */
+            print.boardCurrentState(); 
+            // X places piece
+            print.boardCurrentState();
+            checkwinner();
+            // O places piece
+            print.boardCurrentState();
+            checkwinner();
         }
 
+
+
+        //     //Boarden ska skrivas ut med uppdaterade spelplaceringarna
+        //     //readInt, läsa spelarens input och skicka det till boarden?
+        //     Character winner = null;
+           
+        //     while(winner == null){
+        //         ticBoard.placePiece(2, 3, TicTacSymbol.X);
+        //         winner = checkWinner();
+
+        //         if(winner != null){
+        //             break; 
+        //         }
+
+        //         opponent.PlacePiece(); // Method to handle the opponent's move
+                
+        //         checkWinner(); // Check for a winner after the opponent's move
+        //     }
+
+        //    /* DOUBLE CODE
+        //     if (winner != null){
+        //         if (winner.equals("X") || winner.equals("O")){
+        //             System.out.println(winner + " wins!");
+        //         } else {
+        //             System.out.println(print.drawMessage()); // This will print the draw message
+        //         }
+        //     }
+        //     */
 }
+
+

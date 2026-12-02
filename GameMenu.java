@@ -24,7 +24,7 @@ public class GameMenu {
                 case 1:
                     // print.gameRules();
                 case 2:
-                    ticLogic.gameStart();
+                    gameStart();
                 case 3:
                     //(start other game) ((demo in progress easter egg)) CEWL!
                 case 4:
@@ -48,7 +48,7 @@ public class GameMenu {
                 System.out.println("Invalid input, please try again");
                 playAgain();
             } 
-            
+
             return false;
 
         }
@@ -61,9 +61,7 @@ public class GameMenu {
             while(playAgain){
                 ticLogic.playSingleRound();
                 playAgain();
-                
             }
-
             return false;
         }
 }
