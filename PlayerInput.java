@@ -57,4 +57,8 @@ public class PlayerInput{
     
     }
 
+    public void closeScanner() {
+            scanner.close();
+        }
+
 }
