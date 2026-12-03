@@ -1,23 +1,18 @@
 public class GameMenu {
     PlayerInput input = new PlayerInput();
-    // PrintOut print = new PrintOut();
+    PrintOut print = new PrintOut();
     Player player = new Player("Test", TicTacSymbol.O);
     TicTacBoard ticBoard = new TicTacBoard();
     Opponent opponent = new Opponent("Test", TicTacSymbol.X);
     TicTacGameLogic ticLogic = new TicTacGameLogic();
 
-
-        public void welcomeToTicTac(Player name){
-                // print.welcomeMessage();
-                System.out.println("Who is playing today?");
-                // name = input.readName();
-        }
+        print.welcomeMessage();
+        
 
         /**
          * The holder of all Logic
          */
-        public void gameMenu(PlayerInput input){
-            // print.personalWelcome(); //A personal welcome to the player using the given name in welcomeToTicTac
+        public void gameMenu(){
             // print.menuOptions(); //Tells the choices
             int menuChoice = input.readInt();
             switch(menuChoice){ //import int reader from PlayerInput, import before?

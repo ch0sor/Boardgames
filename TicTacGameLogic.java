@@ -7,16 +7,20 @@ public class TicTacGameLogic {
     TicTacSymbol symbol = PlayerInput.fromInt(input.readInt());
 
     // Setter för spelare och motståndares symboler baserat på spelarens val
-    public int choosenSymbol() {
+    public int chosenSymbol() {
+        print.chooseSymbolMessage();
         symbol = PlayerInput.fromInt(input.readInt());
         if (symbol == TicTacSymbol.X) {
             player.setTicTacSymbol(TicTacSymbol.X);
             opponent.setTicTacSymbol(TicTacSymbol.O);
-        } else {
+        } else if (symbol == TicTacSymbol.O) {
             opponent.setTicTacSymbol(TicTacSymbol.X);
             player.setTicTacSymbol(TicTacSymbol.O);
+        } else {
+            print.invalidSymbolMessage();
+            return chosenSymbol(); // Recursive call to prompt for a valid symbol again
         }
-
+        print.theChosenSymbol(symbol);
         return 0; // Returnerar 0 för att indikera att metoden har körts klart. Kan ändras beroende på behov.
     }
 

@@ -1,8 +1,10 @@
 public class Main {
     public static void main(String[] args) {
         GameMenu gameMenu = new GameMenu();
-        
-        gameMenu.gameMenu();
+        PrintOut print = new PrintOut();
+
+        print.welcomeMessage();
+
 
 
     }
