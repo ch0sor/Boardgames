@@ -13,19 +13,11 @@ public class GameMenu {
         public void gameMenu(){
             print.welcomeMessage();
             print.menuOptions();
-            menuChoice();
-        }
-
-        public void menuChoice(){
             int menuChoice = input.readInt();
             switch(menuChoice){ //import int reader from PlayerInput, import before?
                 case 1:
                     print.gameRules();
                 case 2:
-                    do {
-                        gameStart();
-                    } while (playAgain());
-                    break;
                     do {
                         gameStart();
                     } while (playAgain());
@@ -43,24 +35,6 @@ public class GameMenu {
 
         }
 
-        
-        public TicTacSymbol gameStart(){ 
-
-            ticBoard.startingBoardState();
-            TicTacSymbol result;
-            do {
-                result = ticLogic.playSingleRound();
-            } while (result == null); 
-
-            if (result == TicTacSymbol.X || result == TicTacSymbol.O) {
-                System.out.println("Player " + result + " wins!");
-            } else {
-                print.drawMessage();
-                playAgain();
-            }
-
-            return result;
-        }
         
         public boolean playAgain(){
             print.playAgainMessage();
@@ -86,12 +60,12 @@ public class GameMenu {
 
 
         
-        public boolean gameStart(){ 
+        public TicTacSymbol gameStart(){ 
 
             ticBoard.startingBoardState();
             TicTacSymbol result;
             do {
-                result = ticLogic.playSingleRound();
+                result = ticLogic.aSingleRound();
             } while (result == null); 
 
             if (result == TicTacSymbol.X || result == TicTacSymbol.O) {
@@ -100,6 +74,7 @@ public class GameMenu {
                 System.out.println("It's a draw!");
             }
 
-            return result;
+            return null;
+            
         }
 }
