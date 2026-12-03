@@ -37,6 +37,24 @@ public class GameMenu {
         }
 
         
+        public TicTacSymbol gameStart(){ 
+
+            ticBoard.startingBoardState();
+            TicTacSymbol result;
+            do {
+                result = ticLogic.playSingleRound();
+            } while (result == null); 
+
+            if (result == TicTacSymbol.X || result == TicTacSymbol.O) {
+                System.out.println("Player " + result + " wins!");
+            } else {
+                print.drawMessage();
+                playAgain();
+            }
+
+            return result;
+        }
+        
         public boolean playAgain(){
             print.playAgainMessage();
             String answer = input.readString();
@@ -66,8 +84,6 @@ public class GameMenu {
             } else {
                 print.invalidInput();
             }
-
-            return result;
         }
 
 
