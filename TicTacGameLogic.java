@@ -1,6 +1,6 @@
 public class TicTacGameLogic {
     PlayerInput input = new PlayerInput();
-    // PrintOut print = new PrintOut();
+    PrintOut print = new PrintOut();
     Player player = new Player("Test", TicTacSymbol.O); //Temporära inputs
     TicTacBoard ticBoard = new TicTacBoard();
     Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
@@ -17,7 +17,7 @@ public class TicTacGameLogic {
             opponent.setTicTacSymbol(TicTacSymbol.X);
             player.setTicTacSymbol(TicTacSymbol.O);
         } else {
-            print.invalidSymbolMessage();
+            print.invalidInput();
             return chosenSymbol(); // Recursive call to prompt for a valid symbol again
         }
         print.theChosenSymbol(symbol);
@@ -26,11 +26,11 @@ public class TicTacGameLogic {
 
         /**
          * Checks if there is three in a row;
-         * - Horizontally
-         * - Vertically
-         * - Diagonally
+         * @param Horizontally
+         * @param Vertically
+         * @param Diagonally
          * 
-         * And if there is a draw
+         * @see if there is a draw
          */
         public char checkWinner(){
             for(int i = 0; i < 3; i++) {
@@ -42,11 +42,11 @@ public class TicTacGameLogic {
                     ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
                     ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i] ||
 
-                    ticBoard.boardSize[0][0] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
+                    ticBoard.boardSize[0][0] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[0][0] &&
                     ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2] ||
 
-                    ticBoard.boardSize[0][2] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
+                    ticBoard.boardSize[0][2] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[0][2] &&
                     ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
                      
@@ -61,16 +61,18 @@ public class TicTacGameLogic {
                     ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
                     ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i] ||
 
-                    ticBoard.boardSize[0][0] != TicTacSymbol.E && TicTacSymbol.O == ticBoard.boardSize[i][0] &&
+                    ticBoard.boardSize[0][0] != TicTacSymbol.E && TicTacSymbol.O == ticBoard.boardSize[0][0] &&
                     ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2] ||
 
-                    ticBoard.boardSize[0][2] != TicTacSymbol.E && TicTacSymbol.O == ticBoard.boardSize[i][0] &&
+                    ticBoard.boardSize[0][2] != TicTacSymbol.E && TicTacSymbol.O == ticBoard.boardSize[0][2] &&
                     ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]){
 
                     return 'O';
                 }
+
+                //PrintWinner??
                 
             }
             
@@ -130,15 +132,20 @@ public class TicTacGameLogic {
         }
     
         public TicTacSymbol playSingleRound(){ 
-
-            // print.boardCurrentState(); 
+            print.printBoard(ticBoard);
             // X places piece
-            //print.boardCurrentState();
+         
+            print.printBoard(ticBoard);
             checkWinner();
             // O places piece
-            // print.boardCurrentState();
+          
+            print.printBoard(ticBoard);
+
             checkWinner();
+            return null;
         }
+
+    
 
         public boolean isFull(){
             for (int i = 0; i < 9; i++){
@@ -157,7 +164,7 @@ public class TicTacGameLogic {
             return true; // All cells are filled
         }
 
-        public void printWinner() {
+        public void printWinner() { 
             
             if (checkWinner() == 'X') {
                 System.out.println("Player " + TicTacSymbol.X + " wins!");

@@ -3,80 +3,151 @@
 
 public class PrintOut {
 
-    // Prints a welcome message when the game starts
-    public void welcomeMessage(){
-        System.out.println("Hello Stranger! Welcome to our Boardgame!");
-        System.out.print("What may your name be?!");
-        // name = input.readName();
-        System.out.println("Arghhhh " + name + ", that's a mighty fine name! \n" + "Your first challenge awaits you! \n" + "Soon you will get five choices, choose wisely!");
-    }
-    public void menuOptions(){
-        System.out.println("1. Consult the Pirate's Handbook");
-        System.out.println("2. Raise the Anchor and Play!");
-        System.out.println("3. Sail to Another Adventure!");
-        System.out.println("4. Meet the Crew Behind This Vessel!");
-        System.out.println("5. Abandon Ship, Ye Landlubber!");
-    }
-
-   public void gameRules(){
-    System.out.println("Listen up, matey! The rules of the game be simple:\n" +
-        "1. Yer battlefield is a 3x3 grid.\n" +
-        "2. Choose yer mark, X or O. Yer rival takes the remaining mark. X always makes the first move!\n" +
-        "3. Take turns placing yer marks in empty squares.\n" +
-        "4. The first pirate to get three of their marks in a row (vertically, horizontally, or diagonally) claims victory!\n" +
-        "5. When all nine squares be filled and neither pirate has three in a row, the battle ends in a draw. No treasure for either of ye!");
-}
+    PlayerInput input = new PlayerInput();
+    Player player = new Player(null, TicTacSymbol.O);
 
 
-    public void chooseSymbolMessage(){
-        System.out.println("Choose yer mark, X or O. X always makes the first move! \n" +
-        "Enter 1 for X or 2 for O.");
-    }
+        /**
+         * Tells the player what symbol they have chosen and what symbol the computer has chosen.
+         * @param playerSymbol The symbol chosen by the player.
+         */
+        public void theChosenSymbol(TicTacSymbol playerSymbol) {
 
-    /**
-     * Tells the player what symbol they have chosen and what symbol the computer has chosen.
-     * @param playerSymbol The symbol chosen by the player.
-     */
-    public void theChosenSymbol(TicTacSymbol playerSymbol) {
+            TicTacSymbol computerSymbol;
 
-        TicTacSymbol computerSymbol;
-
-        // Give the computer the opposite symbol
-        if (playerSymbol == TicTacSymbol.X) {
-            computerSymbol = TicTacSymbol.O;
-        } else {
-            computerSymbol = TicTacSymbol.X;
-        }
-
-        System.out.println("Yer mark be: " + playerSymbol);
-        System.out.println("Yer rival's mark be: " + computerSymbol);
-    }
-
-
-
-
-
-    // Prints the current game board
-    public static void boardPrintout(TicTacSymbol[][] board) {
-
-        // Prints the top border of the board
-        System.out.println("+---+---+---+");
-
-        // Loops through every row
-        for (int i = 0; i < board.length; i++) {
-
-            // Loops through every column
-            for (int j = 0; j < board[i].length; j++) {
-
-                // Prints the symbol stored at the current position
-                System.out.print("| " + board[i][j] + " ");
+            // Give the computer the opposite symbol
+            if (playerSymbol == TicTacSymbol.X) {
+                computerSymbol = TicTacSymbol.O;
+            } else {
+                computerSymbol = TicTacSymbol.X;
             }
 
-            // Ends the current row
-            System.out.println("|");
-
-            // Prints the border between rows
-            System.out.println("+---+---+---+");
+            System.out.println("Yer mark be: " + playerSymbol);
+            System.out.println("Yer rival's mark be: " + computerSymbol);
         }
-    }
+
+        public void printBoard(TicTacBoard board) {
+            clearTerminal();
+            TicTacSymbol[][] boardSize = board.getBoardSize();
+            System.out.println("Current Board State:");
+            System.out.println("+---+---+---+");
+            for (int i = 0; i < boardSize.length; i++) {
+                System.out.print("| ");
+                for (int j = 0; j < boardSize[i].length; j++) {
+                    System.out.print(boardSize[i][j] + " | ");
+                }
+                System.out.println();
+                System.out.println("+---+---+---+");
+            }
+        }
+
+
+        // // Prints the current game board
+        // public static void boardPrintout(TicTacSymbol[][] board) {
+
+        //     // Prints the top border of the board
+        //     System.out.println("+---+---+---+");
+
+        //     // Loops through every row
+        //     for (int i = 0; i < board.length; i++) {
+
+        //         // Loops through every column
+        //         for (int j = 0; j < board[i].length; j++) {
+
+        //             // Prints the symbol stored at the current position
+        //             System.out.print("| " + board[i][j] + " ");
+        //         }
+
+        //         // Ends the current row
+        //         System.out.println("|");
+        //         // Prints the border between rows
+        //         System.out.println("+---+---+---+");
+        //     }
+        // }
+
+ //_______________________________________________________________________________________________________________________
+
+
+        public void invalidInput() {
+            System.out.println("Invalid input, please try again.");
+        }
+
+        // Prints a welcome message when the game starts
+        public void welcomeMessage(){
+            System.out.println("Ahoy, ye scallywag! Welcome to our Boardgame Tavern!\n");
+            System.out.print("What be yer name, matey?\n");
+            String name = input.readName(player.setName(null));
+            System.out.println("Arrr, " + name + "! That's a mighty fine name!\n" +
+            "\n Five choices lie ahead of ye. Choose yer course wisely, matey!");
+        }
+
+
+        public void menuOptions(){
+            System.out.println("1. Consult the Pirate's Handbook");
+            System.out.println("2. Raise the Anchor and Play!");
+            System.out.println("3. Set Sail for Sinking Ships");
+            System.out.println("4. Meet the Crew Behind This Vessel!");
+            System.out.println("5. Abandon Ship, Ye Landlubber!");
+        }
+
+
+        public void gameRules(){
+            System.out.println("Listen up, matey! The rules of the game be simple:\n" +
+                "1. Yer battlefield is a 3x3 grid.\n" +
+                "2. Choose yer mark, X or O. Yer rival takes the remaining mark. X always makes the first move!\n" +
+                "3. Take turns placing yer marks in empty squares.\n" +
+                "4. The first pirate to get three of their marks in a row (vertically, horizontally, or diagonally) claims victory!\n" +
+                "5. When all nine squares be filled and neither pirate has three in a row, the battle ends in a draw. No treasure for either of ye!");
+        }
+
+        public void menuChoiceThree(){
+            System.out.println("Blimey! The developers sank before they could finish this ship.\n" +
+            "There be no game here, matey. Back to the tavern with ye!");
+
+        }
+
+
+        public void chooseSymbolMessage(){
+            System.out.println("Choose yer mark, X or O. X always makes the first move! \n" +
+            "Enter 1 for X or 2 for O.");
+        }
+
+
+        public void creatorInfo() {
+        System.out.println("This game was forged by a crew of four weary pirates:\n" +
+                "1. Ardi the Merciless\n" +
+                "2. Damian the Doomed\n" +
+                "3. Cajsa the Cursed\n" +
+                "4. Shipwrecked Sam\n" +
+                "\nThey sailed through endless bugs, stormy deadlines,\n" +
+                "and treacherous seas of Java code.\n" +
+                "They gave their blood, sweat, tears, and sanity.\n" +
+                "\nMay their tortured souls rest in peace...\n" +
+                "At least until the next project.");
+        }
+
+        
+
+        public void exitMessage() {
+            System.out.println("Ye be abandoning ship, eh? Farewell, ye landlubber! May the winds be ever in yer favor!");
+        }
+
+
+        public void drawMessage() {
+            System.out.println("Arrr! The battle be a draw! No treasure for either of ye! \n");
+            
+        }
+
+        public void playAgainMessage() {
+            System.out.println("Do ye wish to raise the anchor and play again, or be ye a coward who abandons ship? \n" +
+            "Y or N");
+
+        }
+
+        public void clearTerminal(){ //COpilot generated this, I think it works but not sure /Cajsa
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
+        }
+
 }
+
