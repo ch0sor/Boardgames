@@ -11,31 +11,24 @@ public class GameMenu {
          * The holder of all Logic
          */
         public void gameMenu(){
-            print.welcomeMessage();
             print.menuOptions();
-            menuChoice();
-        }
-
-        public void menuChoice(){
             int menuChoice = input.readInt();
             switch(menuChoice){ //import int reader from PlayerInput, import before?
                 case 1:
                     print.gameRules();
-                case 2:
-                    do {
-                        gameStart();
-                    } while (playAgain());
+                    backToMenu();
                     break;
+                case 2:
                     do {
                         gameStart();
                     } while (playAgain());
                     break;
                 case 3:
                     print.menuChoiceThree();
-                    //metod för att skicka spelaren tillbaka till menyn
+                    backToMenu();
                 case 4:
                     print.creatorInfo();
-                    //metod för att skicka spelaren tillbaka till menyn
+                    backToMenu();
                 case 5:
                     print.exitMessage();
                     break;
@@ -69,6 +62,7 @@ public class GameMenu {
             if(answer.equals("y") || answer.equals("yes")){
                 return true;
             } else if (answer.equals("n") || answer.equals("no")){
+                backToMenu();
                 return false;
             } else {
                 print.invalidInput();
@@ -79,27 +73,18 @@ public class GameMenu {
         }
 
 
-        public void clearTerminal(){ //COpilot generated this, I think it works but not sure /Cajsa
-            System.out.print("\033[H\033[2J");
-            System.out.flush();
-        }
-
-
-        
-        public boolean gameStart(){ 
-
-            ticBoard.startingBoardState();
-            TicTacSymbol result;
-            do {
-                result = ticLogic.playSingleRound();
-            } while (result == null); 
-
-            if (result == TicTacSymbol.X || result == TicTacSymbol.O) {
-                System.out.println("Player " + result + " wins!");
+        public void backToMenu(){
+            System.out.println("Do you wish to return to the main menu? Y or N");
+            String answer = input.readString();
+            if(answer.equals("y")|| answer.equals("Y")){
+                print.clearTerminal();
+                gameMenu();
+            } else if (answer.equals("n") || answer.equals("N")){
+                print.exitMessage();
             } else {
-                System.out.println("It's a draw!");
+                print.invalidInput();
             }
-
-            return result;
         }
+
+
 }

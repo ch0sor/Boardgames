@@ -74,30 +74,29 @@ public class PrintOut {
 
         // Prints a welcome message when the game starts
         public void welcomeMessage(){
-            System.out.println("Ahoy, ye scallywag! Welcome to our Boardgame Tavern!\n");
-            System.out.print("What be yer name, matey?\n");
-            String name = input.readName(player.setName(null));
-            System.out.println("Arrr, " + name + "! That's a mighty fine name!\n" +
-            "\n Five choices lie ahead of ye. Choose yer course wisely, matey!");
+            System.out.println("Ahoy, ye scallywag! Welcome to our Boardgame Tavern!");
+            String name = input.readName("What be yer name, matey? ");
+            System.out.println("\nArrr, " + name + "! That's a mighty fine name!\n");
         }
 
 
         public void menuOptions(){
+            System.out.println("\nFive choices lie ahead of ye. Choose yer course wisely, matey! \n");
             System.out.println("1. Consult the Pirate's Handbook");
             System.out.println("2. Raise the Anchor and Play!");
             System.out.println("3. Set Sail for Sinking Ships");
             System.out.println("4. Meet the Crew Behind This Vessel!");
-            System.out.println("5. Abandon Ship, Ye Landlubber!");
+            System.out.println("5. Abandon Ship, Ye Landlubber! \n");
         }
 
 
         public void gameRules(){
-            System.out.println("Listen up, matey! The rules of the game be simple:\n" +
+            System.out.println("\nListen up, matey! The rules of the game be simple:\n" +
                 "1. Yer battlefield is a 3x3 grid.\n" +
                 "2. Choose yer mark, X or O. Yer rival takes the remaining mark. X always makes the first move!\n" +
-                "3. Take turns placing yer marks in empty squares.\n" +
+                "3. Take turns placing yer marks in empty squares.\n" + //Lägg till lite om hur valsystemet funkar
                 "4. The first pirate to get three of their marks in a row (vertically, horizontally, or diagonally) claims victory!\n" +
-                "5. When all nine squares be filled and neither pirate has three in a row, the battle ends in a draw. No treasure for either of ye!");
+                "5. When all nine squares be filled and neither pirate has three in a row, the battle ends in a draw. No treasure for either of ye! \n");
         }
 
         public void menuChoiceThree(){
@@ -126,6 +125,7 @@ public class PrintOut {
                 "At least until the next project.");
         }
 
+
         
 
         public void exitMessage() {
@@ -144,10 +144,139 @@ public class PrintOut {
 
         }
 
-        public void clearTerminal(){ //COpilot generated this, I think it works but not sure /Cajsa
-            System.out.print("\033[H\033[2J");
+
+        public void clearTerminal() {
+            System.out.print("\033[H\033[2J\033[3J");
             System.out.flush();
         }
 
+
+
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+          _..-""""-.._
+      _.-'     ☠      '-._
+     (____________________)
+        /              \
+       |   ◉       ▓▓▓  |
+       |       /        |
+       |      ╭─╮       |
+        \_____│ │______/
+         \\\\\│ │//////
+          \\\\│ ╰─╮///
+           \\\│   ├─╮
+              │   │ │
+              ╰─────╯
+
+    Shhhh... not a word, matey!
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+one potato
+two potato
+three potato
+four potato
+five potato
+six potato
+seven potato
+eight potato
+nine potato
+ten potato
+eleven potato
+twelve potato
+thirteen potato
+fourteen potato
+fifteen potato
+sixteen potato
+seventeen potato
+eighteen potato
+nineteen potato
+twenty potato
+twenty-one potato
+twenty-two potato
+twenty-three potato
+twenty-four potato
+twenty-five potato
+twenty-six potato
+twenty-seven potato
+twenty-eight potato
+twenty-nine potato
+thirty potato
+thirty-one potato
+thirty-two potato
+thirty-three potato
+thirty-four potato
+thirty-five potato
+thirty-six potato
+thirty-seven potato
+thirty-eight potato
+thirty-nine potato
+forty potato
+forty-one potato
+forty-two potato
+
+*/

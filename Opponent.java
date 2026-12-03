@@ -19,17 +19,16 @@ public class Opponent extends Player {
         random = new Random();
     }
 
-    /*
+    /**
      * Finds an empty position and chooses one randomly.
      *
-     * board = the current game board
+     * board = the current game board.
      *
      * Returns the position the computer wants to play.
      * Returns -1 if the board is full.
-     */
-
-    // Method to choose a move for the opponent on the Tic Tac Toe board and place the opponent's symbol on the chosen position and make sure it is using piecePlace method from TicTacBoard to place the piece on the board
-    public int chooseMove(TicTacBoard board) {
+     * Method to choose a move for the opponent on the Tic Tac Toe board and place the opponent's symbol on the chosen position and make sure it is using piecePlace method from TicTacBoard to place the piece on the board
+    */
+     public int chooseMove(TicTacBoard board) {
         // Create a list to store empty positions
         ArrayList<Integer> emptyPositions = new ArrayList<>();
         TicTacSymbol[][] boardState = board.getBoardState();
