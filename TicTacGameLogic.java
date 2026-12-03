@@ -39,6 +39,13 @@ public class TicTacGameLogic {
                     ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2] ||
 	
                     ticBoard.boardSize[0][i] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
+        public char checkWinner(){
+            for(int i = 0; i < 3; i++) {
+                if (ticBoard.boardSize[i][0] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
+                    ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] &&
+                    ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2] ||
+	
+                    ticBoard.boardSize[0][i] != TicTacSymbol.E && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
                     ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
                     ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i] ||
 
@@ -122,11 +129,24 @@ public class TicTacGameLogic {
             //             }
             //         }
             //     }
+            //     for (int l = 0; l < 3; l++) {
+            //         for (int j = 0; j < 3; j++) {
+            //             if (ticBoard.boardSize[l][j] == TicTacSymbol.E) {
+            //                 isDraw = false;
+            //                 break;
+            //             }
+            //         }
+            //     }
             
             //     if (isDraw){
             //         // return PrintOut.drawMessage(); // Return a draw message
             //     }
+            //     if (isDraw){
+            //         // return PrintOut.drawMessage(); // Return a draw message
+            //     }
 
+            //     return null; // No winner or draw yet
+            // return TicTacSymbol.E; Return a default value if no winner or draw is found
             //     return null; // No winner or draw yet
             // return TicTacSymbol.E; Return a default value if no winner or draw is found
         }

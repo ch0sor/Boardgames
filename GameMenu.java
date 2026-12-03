@@ -26,6 +26,10 @@ public class GameMenu {
                         gameStart();
                     } while (playAgain());
                     break;
+                    do {
+                        gameStart();
+                    } while (playAgain());
+                    break;
                 case 3:
                     print.menuChoiceThree();
                     //metod för att skicka spelaren tillbaka till menyn
@@ -80,4 +84,22 @@ public class GameMenu {
             System.out.flush();
         }
 
+
+        
+        public boolean gameStart(){ 
+
+            ticBoard.startingBoardState();
+            TicTacSymbol result;
+            do {
+                result = ticLogic.playSingleRound();
+            } while (result == null); 
+
+            if (result == TicTacSymbol.X || result == TicTacSymbol.O) {
+                System.out.println("Player " + result + " wins!");
+            } else {
+                System.out.println("It's a draw!");
+            }
+
+            return result;
+        }
 }
