@@ -180,7 +180,7 @@ public class TicTacGameLogic {
         public void printWinner() { 
             
             if (checkWinner() == 'X') {
-                System.out.println("Player " + TicTacSymbol.X + " wins!");
+                System.out.println("Player " + TicTacSymbol.X + " wins!"); // Make separate print?
             } else if (checkWinner() == 'O') {
                 System.out.println("Player " + TicTacSymbol.O + " wins!");
             

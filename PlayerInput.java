@@ -14,7 +14,7 @@ public class PlayerInput{
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid integer.");
+                System.out.println("Invalid input. Please enter a valid integer."); // Break out to PrintOut
             }
         }
     }
@@ -25,7 +25,7 @@ public class PlayerInput{
             if (input.length() == 1) {
                 return input.charAt(0);
             } else {
-                System.out.println("Invalid input. Please enter X or O.");
+                System.out.println("Invalid input. Please enter X or O."); // Break out to PrintOut
             }
         }
     }
@@ -39,7 +39,7 @@ public class PlayerInput{
             if (name.matches("(?=.*\\p{L})[\\p{L} -]+")) {
                 return name;
             }
-            System.out.println("Name must contain letters only. And/or cannot be empty. Please try again.");
+            System.out.println("Name must contain letters only. And/or cannot be empty. Please try again."); // Break out to PrintOut
         }
     }
 

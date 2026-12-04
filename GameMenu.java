@@ -46,7 +46,7 @@ public class GameMenu {
             } while (result == null); 
 
             if (result == TicTacSymbol.X || result == TicTacSymbol.O) {
-                System.out.println("Player " + result + " wins!");
+                System.out.println("Player " + result + " wins!"); // break out to PrintOut
             } else {
                 print.drawMessage();
                 playAgain();
@@ -74,7 +74,7 @@ public class GameMenu {
 
 
         public void backToMenu(){
-            System.out.println("Do you wish to return to the main menu? Y or N");
+            System.out.println("Do you wish to return to the main menu? Y or N"); // break out to PrintOut
             String answer = input.readString();
             if(answer.equals("y")|| answer.equals("Y")){
                 print.clearTerminal();
