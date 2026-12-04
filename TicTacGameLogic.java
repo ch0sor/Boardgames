@@ -174,11 +174,11 @@ public class TicTacGameLogic {
             return true; // All cells are filled
         }
 
-        public void printWinner() { 
+    public void printWinner() { 
             
-            if (checkWinner() == 'X') {
+        if (checkWinner() == 'X') {
                 System.out.println("Player " + TicTacSymbol.X + " wins!");
-            } else if (checkWinner() == 'O') {
+        } else if (checkWinner() == 'O') {
                 System.out.println("Player " + TicTacSymbol.O + " wins!");
             
         }
