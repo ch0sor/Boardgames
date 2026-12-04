@@ -6,14 +6,15 @@ import java.util.LinkedList;
 public class TicTacGameLogic {
     PlayerInput input = new PlayerInput();
     PrintOut print = new PrintOut();
-    Player player = new Player("Test", TicTacSymbol.O); //Temporära inputs
-    TicTacBoard ticBoard = new TicTacBoard();
-    Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
+    TicTacBoard ticBoard;
     TicTacSymbol symbol;
-    
+    Player player = new Player(input.name, symbol);
+    Opponent opponent = new Opponent("Matt", symbol);
 
-    // Setter för spelare och motståndares symboler baserat på spelarens val
+        // Setter för spelare och motståndares symboler baserat på spelarens val
     public int chosenSymbol() {
+        player.setName(input.name); // Set the player's name from input
+        System.out.println(player.getName() + " choose ye symbol: X or O");
         print.chooseSymbolMessage();
         symbol = PlayerInput.fromInt(input.readInt());
         if (symbol == TicTacSymbol.X) {
@@ -46,16 +47,19 @@ public class TicTacGameLogic {
 	
                     ticBoard.boardSize[0][i] != null && TicTacSymbol.X == ticBoard.boardSize[i][0] &&
                     ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
-                    ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i] ||
+                    ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]){
+                     
+                    return 'X';
+                }
 
-                    ticBoard.boardSize[0][0] != null && TicTacSymbol.X == ticBoard.boardSize[0][0] &&
+                if (ticBoard.boardSize[0][0] != null && TicTacSymbol.X == ticBoard.boardSize[0][0] &&
                     ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2] ||
 
                     ticBoard.boardSize[0][2] != null && TicTacSymbol.X == ticBoard.boardSize[0][2] &&
                     ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
-                    ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
-                     
+                    ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]){
+
                     return 'X';
                 }
 
@@ -65,16 +69,18 @@ public class TicTacGameLogic {
 	
                     ticBoard.boardSize[0][i] != null && TicTacSymbol.O == ticBoard.boardSize[i][0] &&
                     ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
-                    ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i] ||
+                    ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]) {
+                    
+                    return 'O';
+                }
 
-                    ticBoard.boardSize[0][0] != null && TicTacSymbol.O == ticBoard.boardSize[0][0] &&
+                if (ticBoard.boardSize[0][0] != null && TicTacSymbol.O == ticBoard.boardSize[0][0] &&
                     ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2] ||
 
                     ticBoard.boardSize[0][2] != null && TicTacSymbol.O == ticBoard.boardSize[0][2] &&
                     ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
                     ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]){
-
                     return 'O';
                 }
 
@@ -84,70 +90,6 @@ public class TicTacGameLogic {
             
             return ' '; // No winner yet
 
-            // }
-            // for(int i = 0; i < 9;) {
-            
-            //     if (ticBoard.boardSize[i][0] != null && 
-            //         ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && 
-            //         ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2]) {
-                    
-            //         return TicTacSymbol.WinningSymbol; // Return the winning symbol (X or O)
-            //     }
-
-            //     // Check columns
-            //     if (ticBoard.boardSize[0][i] != null && 
-            //         ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
-            //         ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]) {
-                    
-            //         return result = ticBoard.boardSize[0][i]; 
-            //     }
-
-            //     // Check diagonals
-            //     if (ticBoard.boardSize[0][0] != null && 
-            //         ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
-            //         ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2]) {
-                    
-            //         return result = ticBoard.boardSize[0][0];
-            //     }
-            //     if (ticBoard.boardSize[0][2] != null &&
-            //         ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
-            //         ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
-                    
-            //         return result = ticBoard.boardSize[0][2]; 
-            //     }
-
-
-            //     // Check for draw
-            //     boolean isDraw = true;
-
-            //     for (int l = 0; l < 3; l++) {
-            //         for (int j = 0; j < 3; j++) {
-            //             if (ticBoard.boardSize[l][j] == null) {
-            //                 isDraw = false;
-            //                 break;
-            //             }
-            //         }
-            //     }
-            //     for (int l = 0; l < 3; l++) {
-            //         for (int j = 0; j < 3; j++) {
-            //             if (ticBoard.boardSize[l][j] == null) {
-            //                 isDraw = false;
-            //                 break;
-            //             }
-            //         }
-            //     }
-            
-            //     if (isDraw){
-            //         // return PrintOut.drawMessage(); // Return a draw message
-            //     }
-            //     if (isDraw){
-            //         // return PrintOut.drawMessage(); // Return a draw message
-            //     }
-
-            //     return null; // No winner or draw yet
-            // return null; Return a default value if no winner or draw is found
-            //     return null; // No winner or draw yet
-            // return null; Return a default value if no winner or draw is found
         }
 
         // Method to play the game by looping through a queue of player and opponent turns that is a takes a shuffled list of players and opponents, and returns the winning symbol or null if no winner yet
@@ -181,7 +123,9 @@ public class TicTacGameLogic {
                     System.out.println("This is where ye placed ye symbol: ");
                     print.printBoard(ticBoard);
                     turnQueue.poll(); // Remove the current player from the queue
-                } else if (turnQueue.peek() == opponent) {
+                } 
+                checkWinner();
+                if (turnQueue.peek() == opponent) {
                     System.out.println("Is yeer opponent's" + player.getName() + " turn.");
                     opponent.chooseMove(ticBoard);
                     turnQueue.poll(); // Remove the current player from the queue
@@ -214,15 +158,15 @@ public class TicTacGameLogic {
     
 
         public boolean isFull(){
-            for (int i = 0; i < 9; i++){
-                    if (ticBoard.boardSize[i][0] == null || 
-                        ticBoard.boardSize[i][1] == null || 
-                        ticBoard.boardSize[i][2] == null) {
+            for (int i = 0; i < 3; i++){
+                    if (ticBoard.boardSize[i][0] == TicTacSymbol.E || 
+                        ticBoard.boardSize[i][1] == TicTacSymbol.E || 
+                        ticBoard.boardSize[i][2] == TicTacSymbol.E) {
                         return false; 
                     }
-                    if (ticBoard.boardSize[0][i] == null || 
-                        ticBoard.boardSize[1][i] == null || 
-                        ticBoard.boardSize[2][i] == null) {
+                    if (ticBoard.boardSize[0][i] == TicTacSymbol.E || 
+                        ticBoard.boardSize[1][i] == TicTacSymbol.E || 
+                        ticBoard.boardSize[2][i] == TicTacSymbol.E) {
                         return false; 
                     }
                 }
@@ -239,6 +183,11 @@ public class TicTacGameLogic {
             
         }
     }
+
+    public TicTacGameLogic(TicTacBoard ticBoard) { // Constructor to initialize the TicTacBoard
+            this.ticBoard = ticBoard;
+    }
+
 
 }
 

@@ -2,8 +2,8 @@ public class GameMenu {
     PlayerInput input = new PlayerInput();
     PrintOut print = new PrintOut();
     TicTacBoard ticBoard = new TicTacBoard();
-    TicTacGameLogic ticLogic = new TicTacGameLogic();
-    Player player = new Player(print.name, ticLogic.symbol);
+    TicTacGameLogic ticLogic = new TicTacGameLogic(ticBoard);
+    Player player = new Player(input.name, ticLogic.symbol);
     Opponent opponent = new Opponent("Matt", ticLogic.symbol);
         
 
@@ -37,6 +37,7 @@ public class GameMenu {
         }
 
         public void gameStart() {
+            ticBoard.startingBoardState();
             ticLogic.chosenSymbol();
             ticLogic.playSingleRound();
         }
