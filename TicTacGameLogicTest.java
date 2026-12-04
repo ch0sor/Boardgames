@@ -6,8 +6,9 @@ public class TicTacGameLogicTest {
     // Test to check if the board is initialized correctly with empty spaces
     @Test
     public void testStartingBoardState() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
 
         board.startingBoardState();
         TicTacSymbol[][] boardState = board.getBoardSize();
@@ -22,8 +23,8 @@ public class TicTacGameLogicTest {
     // Test to check if the game correctly identifies a winner
     @Test
     public void testCheckWinner() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
         board.startingBoardState();
         // Simulate a winning condition for 'X'
         board.placePiece(0, 0, TicTacSymbol.X);
@@ -48,8 +49,8 @@ public class TicTacGameLogicTest {
     // Test to check if the game correctly identifies a draw condition whit the isFull() method
     @Test
     public void testCheckDraw() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
         board.startingBoardState();
 
         // Simulate a draw condition
@@ -70,8 +71,8 @@ public class TicTacGameLogicTest {
     // Test to check if the game correctly identifies an ongoing game
     @Test
     public void testCheckOngoingGame() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
         board.startingBoardState();
 
         // Simulate an ongoing game
@@ -85,8 +86,8 @@ public class TicTacGameLogicTest {
     // Test to check if winning conditions are correctly identified for diagonal wins
     @Test
     public void testCheckDiagonalWin() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
         board.startingBoardState();
 
         // Simulate a diagonal winning condition for 'X'
@@ -100,8 +101,8 @@ public class TicTacGameLogicTest {
     // Test to simulate if the board is being updated between moves and if the game logic correctly identifies the state of the game after each move
     @Test
     public void testBoardUpdate() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
         board.startingBoardState();
 
         // Simulate a move
@@ -116,8 +117,8 @@ public class TicTacGameLogicTest {
     // Test to see if we can't place a piece on an already occupied cell
     @Test
     public void testPlacePieceOnOccupiedCell() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
         board.startingBoardState();
 
         // Place a piece
@@ -132,8 +133,8 @@ public class TicTacGameLogicTest {
     // Test to check if a symbol can be placed outside the bounds of the board
     @Test
     public void testPlacePieceOutOfBounds() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
         board.startingBoardState();
 
         // Try to place a piece outside the bounds of the board
@@ -147,8 +148,8 @@ public class TicTacGameLogicTest {
     // Test to check if symbol have been trying to place a symbol on an already occupied cell, the game logic should not allow it and the board state should remain unchanged but give the option to try again
     @Test
     public void testPlacePieceOnOccupiedCellWithRetry() {
-        TicTacGameLogic gameLogic = new TicTacGameLogic();
-        TicTacBoard board = gameLogic.ticBoard;
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board) ;
         board.startingBoardState();
 
         // Place a piece

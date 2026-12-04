@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
 public class PlayerInput{
+    public static String name;
 
     private final Scanner scanner = new Scanner(System.in);
 
@@ -33,7 +34,7 @@ public class PlayerInput{
     public String readName(String prompt) {
         while (true) {
             System.out.print(prompt);
-            String name = readString();
+            name = readString();
 
             //This regex matches a string made of letters, spaces, and hyphens, as long as it contains at least one letter.
             if (name.matches("(?=.*\\p{L})[\\p{L} -]+")) {

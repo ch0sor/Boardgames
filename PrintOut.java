@@ -2,11 +2,10 @@
 // instructions, and the board to the console.
 
 public class PrintOut {
+    String name;
 
     PlayerInput input = new PlayerInput();
-    Player player = new Player(null, TicTacSymbol.O);
-
-    String name;
+    Player player = new Player(name, TicTacSymbol.O);
 
         /**
          * Tells the player what symbol they have chosen and what symbol the computer has chosen.
@@ -35,7 +34,7 @@ public class PrintOut {
             for (int i = 0; i < boardSize.length; i++) {
                 System.out.print("| ");
                 for (int j = 0; j < boardSize[i].length; j++) {
-                    System.out.print(boardSize[i][j] + " | ");
+                    System.out.print(boardSize[i][j].getSymbol() + " | ");
                 }
                 System.out.println();
                 System.out.println("+---+---+---+");

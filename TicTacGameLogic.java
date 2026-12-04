@@ -6,14 +6,15 @@ import java.util.LinkedList;
 public class TicTacGameLogic {
     PlayerInput input = new PlayerInput();
     PrintOut print = new PrintOut();
-    Player player = new Player("Test", TicTacSymbol.O); //Temporära inputs
-    TicTacBoard ticBoard = new TicTacBoard();
-    Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
+    TicTacBoard ticBoard;
     TicTacSymbol symbol;
-    
+    Player player = new Player(input.name, symbol);
+    Opponent opponent = new Opponent("Matt", symbol);
 
-    // Setter för spelare och motståndares symboler baserat på spelarens val
+        // Setter för spelare och motståndares symboler baserat på spelarens val
     public int chosenSymbol() {
+        player.setName(input.name); // Set the player's name from input
+        System.out.println(player.getName() + " choose ye symbol: X or O");
         print.chooseSymbolMessage();
         symbol = PlayerInput.fromInt(input.readInt());
         if (symbol == TicTacSymbol.X) {
@@ -125,7 +126,9 @@ public class TicTacGameLogic {
                     System.out.println("This is where ye placed ye symbol: ");
                     print.printBoard(ticBoard);
                     turnQueue.poll(); // Remove the current player from the queue
-                } else if (turnQueue.peek() == opponent) {
+                } 
+                checkWinner();
+                if (turnQueue.peek() == opponent) {
                     System.out.println("Is yeer opponent's" + player.getName() + " turn.");
                     opponent.chooseMove(ticBoard);
                     turnQueue.poll(); // Remove the current player from the queue
@@ -158,15 +161,15 @@ public class TicTacGameLogic {
     
 
         public boolean isFull(){
-            for (int i = 0; i < 9; i++){
-                    if (ticBoard.boardSize[i][0] == null || 
-                        ticBoard.boardSize[i][1] == null || 
-                        ticBoard.boardSize[i][2] == null) {
+            for (int i = 0; i < 3; i++){
+                    if (ticBoard.boardSize[i][0] == TicTacSymbol.E || 
+                        ticBoard.boardSize[i][1] == TicTacSymbol.E || 
+                        ticBoard.boardSize[i][2] == TicTacSymbol.E) {
                         return false; 
                     }
-                    if (ticBoard.boardSize[0][i] == null || 
-                        ticBoard.boardSize[1][i] == null || 
-                        ticBoard.boardSize[2][i] == null) {
+                    if (ticBoard.boardSize[0][i] == TicTacSymbol.E || 
+                        ticBoard.boardSize[1][i] == TicTacSymbol.E || 
+                        ticBoard.boardSize[2][i] == TicTacSymbol.E) {
                         return false; 
                     }
                 }
@@ -183,6 +186,11 @@ public class TicTacGameLogic {
             
         }
     }
+
+    public TicTacGameLogic(TicTacBoard ticBoard) { // Constructor to initialize the TicTacBoard
+            this.ticBoard = ticBoard;
+    }
+
 
 }
 
