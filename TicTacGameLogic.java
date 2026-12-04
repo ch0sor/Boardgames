@@ -78,84 +78,53 @@ public class TicTacGameLogic {
             
             return ' '; // No winner yet
 
-            // }
-            // for(int i = 0; i < 9;) {
-            
-            //     if (ticBoard.boardSize[i][0] != null && 
-            //         ticBoard.boardSize[i][0] == ticBoard.boardSize[i][1] && 
-            //         ticBoard.boardSize[i][1] == ticBoard.boardSize[i][2]) {
-                    
-            //         return TicTacSymbol.WinningSymbol; // Return the winning symbol (X or O)
-            //     }
-
-            //     // Check columns
-            //     if (ticBoard.boardSize[0][i] != null && 
-            //         ticBoard.boardSize[0][i] == ticBoard.boardSize[1][i] && 
-            //         ticBoard.boardSize[1][i] == ticBoard.boardSize[2][i]) {
-                    
-            //         return result = ticBoard.boardSize[0][i]; 
-            //     }
-
-            //     // Check diagonals
-            //     if (ticBoard.boardSize[0][0] != null && 
-            //         ticBoard.boardSize[0][0] == ticBoard.boardSize[1][1] && 
-            //         ticBoard.boardSize[1][1] == ticBoard.boardSize[2][2]) {
-                    
-            //         return result = ticBoard.boardSize[0][0];
-            //     }
-            //     if (ticBoard.boardSize[0][2] != null &&
-            //         ticBoard.boardSize[0][2] == ticBoard.boardSize[1][1] && 
-            //         ticBoard.boardSize[1][1] == ticBoard.boardSize[2][0]) {
-                    
-            //         return result = ticBoard.boardSize[0][2]; 
-            //     }
-
-
-            //     // Check for draw
-            //     boolean isDraw = true;
-
-            //     for (int l = 0; l < 3; l++) {
-            //         for (int j = 0; j < 3; j++) {
-            //             if (ticBoard.boardSize[l][j] == null) {
-            //                 isDraw = false;
-            //                 break;
-            //             }
-            //         }
-            //     }
-            //     for (int l = 0; l < 3; l++) {
-            //         for (int j = 0; j < 3; j++) {
-            //             if (ticBoard.boardSize[l][j] == null) {
-            //                 isDraw = false;
-            //                 break;
-            //             }
-            //         }
-            //     }
-            
-            //     if (isDraw){
-            //         // return PrintOut.drawMessage(); // Return a draw message
-            //     }
-            //     if (isDraw){
-            //         // return PrintOut.drawMessage(); // Return a draw message
-            //     }
-
-            //     return null; // No winner or draw yet
-            // return null; Return a default value if no winner or draw is found
-            //     return null; // No winner or draw yet
-            // return null; Return a default value if no winner or draw is found
         }
     
-        public TicTacSymbol playSingleRound(){ 
-            print.printBoard(ticBoard);
-            // X places piece
-         
-            print.printBoard(ticBoard);
-            checkWinner();
-            // O places piece
-          
-            print.printBoard(ticBoard);
+        public TicTacSymbol playSingleRound(){
+            while (true){
+               print.printBoard(ticBoard); 
+               System.out.println("Player X enter row and column:"); // break out to PrintOut
 
-            checkWinner();
-            return null;
+               int row = input.readInt();
+               int col = input.readInt();
+
+                if (ticBoard.isPiecePlacedValid(row, col)) {
+                    ticBoard.placePiece(row, col, TicTacSymbol.X);
+                } else {
+                    print.invalidInput();
+                    continue; // Prompt the player to enter a valid move again
+                }
+
+                if (checkWinner() == 'X') {
+                    return TicTacSymbol.X; // Player X wins
+                }
+                if (isFull()) {
+                    return null; // Draw
+                }
+
+                print.printBoard(ticBoard);
+                System.out.println("Player O enter row and column:"); // break out to PrintOut
+
+                opponent.makeMove(ticBoard); // Opponent makes a move
+
+                if (ticBoard.isPiecePlacedValid(row, col)) {
+                    ticBoard.placePiece(row, col, TicTacSymbol.O);
+                } else {
+                    print.invalidInput();
+                    continue; // Prompt the player to enter a valid move again
+                }
+
+                if (checkWinner() == 'O') {
+                    return TicTacSymbol.O; // Player O wins
+                }
+
+                if (isFull()) {
+                    return null; // Draw
+                }
+
+            } 
+            
+           
         }
 
     
