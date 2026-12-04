@@ -38,54 +38,60 @@ public class TicTacGameLogic {
          * 
          * @see if there is a draw
          */
-    public char checkWinner(){
+        public char checkWinner(){
         
-                
-    }
+            if  (checkWinnerX()) {
+                return 'X';
+            } else if (checkWinnerO()) {
+                return 'O';
+            } else {
+                return ' '; // No winner yet
+            }
+        }
             
-        public boolean checkWinnerX(){
-            for (int i = 0; i < 3; i++) {
-                // Check rows
-                if (ticBoard.boardSize[i][0] == TicTacSymbol.X && ticBoard.boardSize[i][1] == TicTacSymbol.X && ticBoard.boardSize[i][2] == TicTacSymbol.X) {
-                    return true;
+            public boolean checkWinnerX(){
+                for (int i = 0; i < 3; i++) {
+                    // Check rows
+                    if (ticBoard.boardSize[i][0] == TicTacSymbol.X && ticBoard.boardSize[i][1] == TicTacSymbol.X && ticBoard.boardSize[i][2] == TicTacSymbol.X) {
+                        return true;
+                    }
+                    // Check columns
+                    if (ticBoard.boardSize[0][i] == TicTacSymbol.X && ticBoard.boardSize[1][i] == TicTacSymbol.X && ticBoard.boardSize[2][i] == TicTacSymbol.X) {
+                        return true;
+                    }
+                    // Check diagonals
+                    if (ticBoard.boardSize[0][0] == TicTacSymbol.X && ticBoard.boardSize[1][1] == TicTacSymbol.X && ticBoard.boardSize[2][2] == TicTacSymbol.X) {
+                        return true;
+                    }
+                    // Check the other diagonal
+                    if (ticBoard.boardSize[0][2] == TicTacSymbol.X && ticBoard.boardSize[1][1] == TicTacSymbol.X && ticBoard.boardSize[2][0] == TicTacSymbol.X) {
+                        return true;
+                    }
                 }
-                // Check columns
-                if (ticBoard.boardSize[0][i] == TicTacSymbol.X && ticBoard.boardSize[1][i] == TicTacSymbol.X && ticBoard.boardSize[2][i] == TicTacSymbol.X) {
-                    return true;
-                }
-                // Check diagonals
-                if (ticBoard.boardSize[0][0] == TicTacSymbol.X && ticBoard.boardSize[1][1] == TicTacSymbol.X && ticBoard.boardSize[2][2] == TicTacSymbol.X) {
-                    return true;
-                }
-                // Check the other diagonal
-                if (ticBoard.boardSize[0][2] == TicTacSymbol.X && ticBoard.boardSize[1][1] == TicTacSymbol.X && ticBoard.boardSize[2][0] == TicTacSymbol.X) {
-                    return true;
-                }
+                return false;
             }
-            return false;
-        }
 
-        public boolean checkWinnerO(){
-             for (int i = 0; i < 3; i++) {
-                // Check rows
-                if (ticBoard.boardSize[i][0] == TicTacSymbol.O && ticBoard.boardSize[i][1] == TicTacSymbol.O && ticBoard.boardSize[i][2] == TicTacSymbol.O) {
-                    return true;
+            public boolean checkWinnerO(){
+                for (int i = 0; i < 3; i++) {
+                    // Check rows
+                    if (ticBoard.boardSize[i][0] == TicTacSymbol.O && ticBoard.boardSize[i][1] == TicTacSymbol.O && ticBoard.boardSize[i][2] == TicTacSymbol.O) {
+                        return true;
+                    }
+                    // Check columns
+                    if (ticBoard.boardSize[0][i] == TicTacSymbol.O && ticBoard.boardSize[1][i] == TicTacSymbol.O && ticBoard.boardSize[2][i] == TicTacSymbol.O) {
+                        return true;
+                    }
+                    // Check diagonals
+                    if (ticBoard.boardSize[0][0] == TicTacSymbol.O && ticBoard.boardSize[1][1] == TicTacSymbol.O && ticBoard.boardSize[2][2] == TicTacSymbol.O) {
+                        return true;
+                    }
+                    // Check the other diagonal
+                    if (ticBoard.boardSize[0][2] == TicTacSymbol.O && ticBoard.boardSize[1][1] == TicTacSymbol.O && ticBoard.boardSize[2][0] == TicTacSymbol.O) {
+                        return true;
+                    }
                 }
-                // Check columns
-                if (ticBoard.boardSize[0][i] == TicTacSymbol.O && ticBoard.boardSize[1][i] == TicTacSymbol.O && ticBoard.boardSize[2][i] == TicTacSymbol.O) {
-                    return true;
-                }
-                // Check diagonals
-                if (ticBoard.boardSize[0][0] == TicTacSymbol.O && ticBoard.boardSize[1][1] == TicTacSymbol.O && ticBoard.boardSize[2][2] == TicTacSymbol.O) {
-                    return true;
-                }
-                // Check the other diagonal
-                if (ticBoard.boardSize[0][2] == TicTacSymbol.O && ticBoard.boardSize[1][1] == TicTacSymbol.O && ticBoard.boardSize[2][0] == TicTacSymbol.O) {
-                    return true;
-                }
+                return false;
             }
-            return false;
-        }
     
 
         // Method to play the game by looping through a queue of player and opponent turns that is a takes a shuffled list of players and opponents, and returns the winning symbol or null if no winner yet
