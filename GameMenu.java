@@ -77,7 +77,7 @@ public class GameMenu {
 
 
         public void backToMenu(){
-            System.out.println("Do you wish to return to the main menu? Y or N");
+            System.out.println("Do you wish to return to the main menu? Y or N"); // break out
             String answer = input.readString();
             if(answer.equals("y")|| answer.equals("Y")){
                 print.clearTerminal();

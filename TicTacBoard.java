@@ -28,7 +28,7 @@ public class TicTacBoard extends Board{
         if (isPiecePlacedValid(row, col)) {
             boardSize[row][col] = symbol;
         } else {
-            System.out.println("Invalid move. Please try again.");
+            System.out.println("Invalid move. Please try again."); // break out
         }
     }
 

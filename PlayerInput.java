@@ -14,7 +14,7 @@ public class PlayerInput{
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid integer.");
+                System.out.println("Invalid input. Please enter a valid integer."); // break out
             }
         }
     }
@@ -25,7 +25,7 @@ public class PlayerInput{
             if (input.length() == 1) {
                 return input.charAt(0);
             } else {
-                System.out.println("Invalid input. Please enter X or O.");
+                System.out.println("Invalid input. Please enter X or O."); // break out
             }
         }
     }
@@ -39,19 +39,18 @@ public class PlayerInput{
             if (name.matches("(?=.*\\p{L})[\\p{L} -]+")) {
                 return name;
             }
-            System.out.println("Name must contain letters only. And/or cannot be empty. Please try again.");
+            System.out.println("Name must contain letters only. And/or cannot be empty. Please try again."); // Break out
         }
     }
 
     public static TicTacSymbol fromInt(int index) {
-        System.out.println("Vill du spela som X eller O? \n 1 - X \n 2 - O"); // temporär print, fixa metod
         switch (index) {
             case 1:
                 return TicTacSymbol.X;
             case 2:
                 return TicTacSymbol.O;
             default:
-                throw new IllegalArgumentException("Invalid index for TicTacSymbol: " + index);
+                throw new IllegalArgumentException("Invalid index for TicTacSymbol: " + index); // break out
         }
         
     
