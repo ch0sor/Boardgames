@@ -27,6 +27,8 @@ public class TicTacBoard extends Board{
     void placePiece(int row, int col, TicTacSymbol symbol) { //Något här stämmer ej MVH Cajsa; Ogiltiga drag ignoreras här MVH Damian;
         if (isPiecePlacedValid(row, col)) {
             boardSize[row][col] = symbol;
+        } else {
+            System.out.println("Invalid move. Please try again.");
         }
     }
 
