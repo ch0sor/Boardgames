@@ -128,17 +128,11 @@ public class TicTacGameLogic {
 
     
 
-        public boolean isFull(){
-            for (int i = 0; i < 9; i++){
-                    if (ticBoard.boardSize[i][0] == null || 
-                        ticBoard.boardSize[i][1] == null || 
-                        ticBoard.boardSize[i][2] == null) {
-                        return false; 
-                    }
-                    if (ticBoard.boardSize[0][i] == null || 
-                        ticBoard.boardSize[1][i] == null || 
-                        ticBoard.boardSize[2][i] == null) {
-                        return false; 
+        public boolean isFull(){ 
+            for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                    if (ticBoard.boardSize[i][j] == null) { // Symbols.EMPTY
+                        return false; // Found an empty cell, board is not full
                     }
                 }
 
