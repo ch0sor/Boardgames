@@ -69,8 +69,8 @@ public class PrintOut {
  //_______________________________________________________________________________________________________________________
 
 
-        public void invalidInput() {
-            System.out.println("Invalid input, please try again.");
+        public static void invalidInput(String expectedInput) {
+            System.out.println("Blimey! Ye've gone off course. Please enter " + expectedInput);
         }
 
         // Prints a welcome message when the game starts
@@ -107,9 +107,9 @@ public class PrintOut {
         }
 
 
-        public void chooseSymbolMessage(){
-            System.out.println("Choose yer mark, X or O. X always makes the first move! \n" +
-            "Enter 1 for X or 2 for O.");
+        public static void chooseSymbolMessage(){
+            System.out.println("Choose yer mark, X or O! \n" +
+            "Enter \n" + "1 for X \n" + "or 2 for O");
         }
 
 
