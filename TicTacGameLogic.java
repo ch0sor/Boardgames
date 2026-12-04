@@ -138,7 +138,7 @@ public class TicTacGameLogic {
             if (isFull() && checkWinner() == ' ') {
                 print.drawMessage();
             } else {
-                print.printWinner();
+                printWinner();
             }
                 
         }
@@ -158,7 +158,13 @@ public class TicTacGameLogic {
             return null;
         }  */
 
-    
+        public void printWinner() { 
+                if (checkWinner() == 'X') {
+                    print.winnerX();
+                } else if (checkWinner() == 'O') {
+                    print.winnerO();
+                }
+            }
 
         public boolean isFull(){
             for (int i = 0; i < 3; i++){
@@ -177,19 +183,10 @@ public class TicTacGameLogic {
             return true; // All cells are filled
         }
 
-
-    public TicTacGameLogic() { // Constructor to initialize the TicTacBoard
+        public TicTacGameLogic(TicTacBoard ticBoard) { // Constructor to initialize the TicTacBoard
             this.ticBoard = ticBoard;
-    }
+        }
 
-
-    public TicTacGameLogic(TicTacBoard ticBoard) { // Constructor to initialize the TicTacBoard
-            this.ticBoard = ticBoard;
-    }
-
-    public TicTacGameLogic() {
-        //TODO Auto-generated constructor stub
-    }
 
 
 }

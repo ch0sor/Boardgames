@@ -6,8 +6,6 @@ public class PrintOut {
 
     PlayerInput input = new PlayerInput();
     Player player = new Player(name, TicTacSymbol.O);
-    TicTacGameLogic logic = new TicTacGameLogic();
-
         /**
          * Tells the player what symbol they have chosen and what symbol the computer has chosen.
          * @param playerSymbol The symbol chosen by the player.
@@ -147,15 +145,19 @@ public class PrintOut {
         }
 
 
-        public void printWinner() { 
-            
-            if (logic.checkWinner() == 'X') {
-                System.out.println("Player " + TicTacSymbol.X + " wins!");
-            } else if (logic.checkWinner() == 'O') {
-                System.out.println("Player " + TicTacSymbol.O + " wins!");
-            
-            }
+
+        public void winnerX (){
+            System.out.println("Raise the Jolly Roger!\n" +
+            "X has conquered the seas and claimed the treasure!\n" +
+            "O has met defeat and sunk to Davy Jones' Locker!");
         }
+
+        public void winnerO(){
+            System.out.println("Raise the Jolly Roger!\n" +
+            "O has conquered the seas and claimed the treasure!\n" +
+            "X has met defeat and sunk to Davy Jones' Locker!");
+        }
+
 
 
 }

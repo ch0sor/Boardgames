@@ -3,7 +3,7 @@ public class GameMenu {
     PrintOut print = new PrintOut();
     TicTacBoard ticBoard = new TicTacBoard();
     TicTacGameLogic ticLogic = new TicTacGameLogic(ticBoard);
-    Player player = new Player(input.name, ticLogic.symbol);
+    Player player = new Player(PlayerInput.name, ticLogic.symbol);
     Opponent opponent = new Opponent("Matt", ticLogic.symbol);
         
 
