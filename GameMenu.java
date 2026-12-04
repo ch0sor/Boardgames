@@ -4,7 +4,7 @@ public class GameMenu {
     Player player = new Player("Test", TicTacSymbol.O);
     TicTacBoard ticBoard = new TicTacBoard();
     Opponent opponent = new Opponent("Test", TicTacSymbol.X);
-    TicTacGameLogic ticLogic = new TicTacGameLogic();
+    TicTacGameLogic ticLogic = new TicTacGameLogic(ticBoard); // Ser till att dennna kopplas till TTGameLogic
         
 
         /**

@@ -2,9 +2,8 @@ public class TicTacGameLogic {
     PlayerInput input = new PlayerInput();
     PrintOut print = new PrintOut();
     Player player = new Player("Test", TicTacSymbol.O); //Temporära inputs
-    TicTacBoard ticBoard = new TicTacBoard();
     Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
-    
+    TicTacBoard ticBoard; // Detta var dubbelkodning, vi har redan en TicTacBoard i GameMenu
 
     // Setter för spelare och motståndares symboler baserat på spelarens val
     public int chosenSymbol() {
@@ -156,6 +155,9 @@ public class TicTacGameLogic {
         }
     }
 
+      public TicTacGameLogic(TicTacBoard ticBoard) {
+            this.ticBoard = ticBoard;
+        }
 }
 
 
