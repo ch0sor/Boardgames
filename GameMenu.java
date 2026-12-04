@@ -1,10 +1,10 @@
 public class GameMenu {
     PlayerInput input = new PlayerInput();
     PrintOut print = new PrintOut();
-    Player player = new Player("Test", TicTacSymbol.O);
     TicTacBoard ticBoard = new TicTacBoard();
-    Opponent opponent = new Opponent("Test", TicTacSymbol.X);
     TicTacGameLogic ticLogic = new TicTacGameLogic();
+    Player player = new Player(print.name, ticLogic.symbol);
+    Opponent opponent = new Opponent("Matt", ticLogic.symbol);
         
 
         /**
@@ -36,11 +36,17 @@ public class GameMenu {
 
         }
 
+        public void gameStart() {
+            ticLogic.chosenSymbol();
+            ticLogic.playSingleRound();
+        }
+
         
-        public TicTacSymbol gameStart(){ 
+        /*public TicTacSymbol gameStart(){ 
 
             ticBoard.startingBoardState();
             TicTacSymbol result;
+            ticLogic.chosenSymbol();
             do {
                 result = ticLogic.playSingleRound();
             } while (result == null); 
@@ -53,7 +59,7 @@ public class GameMenu {
             }
 
             return result;
-        }
+        } */
         
         public boolean playAgain(){
             print.playAgainMessage();

@@ -6,6 +6,7 @@ public class PrintOut {
     PlayerInput input = new PlayerInput();
     Player player = new Player(null, TicTacSymbol.O);
 
+    String name;
 
         /**
          * Tells the player what symbol they have chosen and what symbol the computer has chosen.
@@ -75,7 +76,7 @@ public class PrintOut {
         // Prints a welcome message when the game starts
         public void welcomeMessage(){
             System.out.println("Ahoy, ye scallywag! Welcome to our Boardgame Tavern!");
-            String name = input.readName("What be yer name, matey? ");
+            name = input.readName("What be yer name, matey? ");
             System.out.println("\nArrr, " + name + "! That's a mighty fine name!\n");
         }
 

@@ -1,15 +1,21 @@
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Queue;
+import java.util.LinkedList;
+
 public class TicTacGameLogic {
     PlayerInput input = new PlayerInput();
     PrintOut print = new PrintOut();
     Player player = new Player("Test", TicTacSymbol.O); //Temporära inputs
     TicTacBoard ticBoard = new TicTacBoard();
     Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
+    TicTacSymbol symbol;
     
 
     // Setter för spelare och motståndares symboler baserat på spelarens val
     public int chosenSymbol() {
         print.chooseSymbolMessage();
-        TicTacSymbol symbol = PlayerInput.fromInt(input.readInt());
+        symbol = PlayerInput.fromInt(input.readInt());
         if (symbol == TicTacSymbol.X) {
             player.setTicTacSymbol(TicTacSymbol.X);
             opponent.setTicTacSymbol(TicTacSymbol.O);
@@ -143,8 +149,55 @@ public class TicTacGameLogic {
             //     return null; // No winner or draw yet
             // return null; Return a default value if no winner or draw is found
         }
-    
-        public TicTacSymbol playSingleRound(){ 
+
+        // Method to play the game by looping through a queue of player and opponent turns that is a takes a shuffled list of players and opponents, and returns the winning symbol or null if no winner yet
+        public void playSingleRound() {
+            ticBoard.getBoardSize();
+            List<Player> contestens = new ArrayList<>();
+            contestens.add(player);
+            contestens.add(opponent);
+
+            // Shuffle the turn queue to randomize the order of turns
+            java.util.Collections.shuffle(contestens);
+            System.out.println("Turn order: " + contestens.get(0).getName() + " goes first.");
+
+            Queue<Player> turnQueue = new LinkedList<>(); // Use a queue to manage turns
+            // Loop through the turn queue until a winner is found or the board is full
+            while (checkWinner() == ' ' && !isFull()) {
+                // use a queue to make each take turns in order, and check if the player or opponent is first in the queue, and then remove them from the queue after their turn
+                turnQueue.offer(contestens.get(0));
+                turnQueue.offer(contestens.get(1));
+
+                System.out.println("This is ye board now ");
+                print.printBoard(ticBoard);
+
+                if (turnQueue.peek() == player) {// Get the current player from the queue
+                    System.out.println(player.getName() + " it's yeerr turn. Where on the board de ye want to place ye symbol? Choose a row and a column (1-3):");
+                    System.out.print("Choose row (1-3): ");
+                    int row = input.readInt() - 1; // Convert to 0-based index
+                    System.out.print("Choose column (1-3): ");
+                    int col = input.readInt() - 1; // Convert to 0-based index
+                    ticBoard.placePiece(row, col, player.getTicTacSymbol());
+                    System.out.println("This is where ye placed ye symbol: ");
+                    print.printBoard(ticBoard);
+                    turnQueue.poll(); // Remove the current player from the queue
+                } else if (turnQueue.peek() == opponent) {
+                    System.out.println("Is yeer opponent's" + player.getName() + " turn.");
+                    opponent.chooseMove(ticBoard);
+                    turnQueue.poll(); // Remove the current player from the queue
+                }
+            }
+
+            if (isFull() && checkWinner() == ' ') {
+                print.drawMessage();
+            } else {
+                printWinner();
+            }
+                
+        }
+        
+
+        /*public TicTacSymbol playSingleRound(){ 
             print.printBoard(ticBoard);
             // X places piece
          
@@ -156,7 +209,7 @@ public class TicTacGameLogic {
 
             checkWinner();
             return null;
-        }
+        }  */
 
     
 
