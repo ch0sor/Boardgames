@@ -15,7 +15,7 @@ public class TicTacGameLogic {
     public int chosenSymbol() {
         player.setName(input.name); // Set the player's name from input
         System.out.println(player.getName() + " choose ye symbol: X or O");
-        print.chooseSymbolMessage();
+        PrintOut.chooseSymbolMessage();
         symbol = PlayerInput.fromInt(input.readInt());
         if (symbol == TicTacSymbol.X) {
             player.setTicTacSymbol(TicTacSymbol.X);
