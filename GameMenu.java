@@ -26,9 +26,11 @@ public class GameMenu {
                 case 3:
                     print.menuChoiceThree();
                     backToMenu();
+                    break;
                 case 4:
                     print.creatorInfo();
                     backToMenu();
+                    break;
                 case 5:
                     print.exitMessage();
                     break;
@@ -41,7 +43,8 @@ public class GameMenu {
 
             ticBoard.startingBoardState();
             TicTacSymbol result;
-            
+            ticLogic.chosenSymbol(); // Call to set player and opponent symbols based on player's choice
+
             do {
                 result = ticLogic.playSingleRound();
             } while (result == null); 

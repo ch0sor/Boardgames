@@ -3,7 +3,7 @@ public class TicTacGameLogic {
     PrintOut print = new PrintOut();
     Player player = new Player("Test", TicTacSymbol.O); //Temporära inputs
     Opponent opponent = new Opponent("Test", TicTacSymbol.X); //Temporära inputs
-    TicTacBoard ticBoard; // Detta var dubbelkodning, vi har redan en TicTacBoard i GameMenu
+    TicTacBoard ticBoard; 
 
     // Setter för spelare och motståndares symboler baserat på spelarens val
     public int chosenSymbol() {
@@ -139,7 +139,7 @@ public class TicTacGameLogic {
             return true; // All cells are filled
         }
 
-        public void printWinner() { 
+        public void printWinner() { // Denna kan Brytas ut till PrintOut
             
             if (checkWinner() == 'X') {
                 System.out.println("Player " + TicTacSymbol.X + " wins!");
@@ -149,7 +149,7 @@ public class TicTacGameLogic {
         }
     }
 
-      public TicTacGameLogic(TicTacBoard ticBoard) {
+      public TicTacGameLogic(TicTacBoard ticBoard) { // Constructor to initialize the TicTacBoard
             this.ticBoard = ticBoard;
         }
 }
