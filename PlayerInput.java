@@ -17,7 +17,7 @@ public class PlayerInput{
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                print.invalidInput("an integer.");
+                PrintOut.invalidInput("an integer.");
             }
         }
     }
@@ -28,7 +28,7 @@ public class PlayerInput{
             if (input.length() == 1) {
                 return input.charAt(0);
             } else {
-                print.invalidInput("X or O.");
+                PrintOut.invalidInput("X or O.");
             }
         }
     }
@@ -42,7 +42,7 @@ public class PlayerInput{
             if (name.matches("(?=.*\\p{L})[\\p{L} -]+")) {
                 return name;
             }
-            print.invalidInput("a proper pirate name, matey! Letters, spaces, and hyphens only.");
+            PrintOut.invalidInput("a proper pirate name, matey! Letters, spaces, and hyphens only.");
         }
     }
 
@@ -55,7 +55,7 @@ public class PlayerInput{
                 return TicTacSymbol.O;
             default:
                 PrintOut.invalidInput("1 or 2.");
-                throw new IllegalArgumentException(); //
+                throw new IllegalArgumentException();
         }
         
     }
