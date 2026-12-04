@@ -72,7 +72,7 @@ public class GameMenu {
                 backToMenu();
                 return false;
             } else {
-                print.invalidInput();
+                PrintOut.invalidInput("Y or N.");
                 playAgain();
             } 
 
@@ -89,7 +89,7 @@ public class GameMenu {
             } else if (answer.equals("n") || answer.equals("N")){
                 print.exitMessage();
             } else {
-                print.invalidInput();
+                PrintOut.invalidInput("Y or N.");
             }
         }
 
