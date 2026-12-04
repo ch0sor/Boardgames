@@ -41,6 +41,7 @@ public class GameMenu {
 
             ticBoard.startingBoardState();
             TicTacSymbol result;
+            
             do {
                 result = ticLogic.playSingleRound();
             } while (result == null); 
@@ -49,7 +50,6 @@ public class GameMenu {
                 System.out.println("Player " + result + " wins!");
             } else {
                 print.drawMessage();
-                playAgain();
             }
 
             return result;

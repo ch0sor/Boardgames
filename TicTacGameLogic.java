@@ -135,7 +135,7 @@ public class TicTacGameLogic {
                         return false; // Found an empty cell, board is not full
                     }
                 }
-
+            }
             return true; // All cells are filled
         }
 
