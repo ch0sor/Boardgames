@@ -6,6 +6,7 @@ public class PrintOut {
 
     PlayerInput input = new PlayerInput();
     Player player = new Player(name, TicTacSymbol.O);
+    TicTacGameLogic logic = new TicTacGameLogic();
 
         /**
          * Tells the player what symbol they have chosen and what symbol the computer has chosen.
@@ -42,34 +43,8 @@ public class PrintOut {
         }
 
 
-        // // Prints the current game board
-        // public static void boardPrintout(TicTacSymbol[][] board) {
-
-        //     // Prints the top border of the board
-        //     System.out.println("+---+---+---+");
-
-        //     // Loops through every row
-        //     for (int i = 0; i < board.length; i++) {
-
-        //         // Loops through every column
-        //         for (int j = 0; j < board[i].length; j++) {
-
-        //             // Prints the symbol stored at the current position
-        //             System.out.print("| " + board[i][j] + " ");
-        //         }
-
-        //         // Ends the current row
-        //         System.out.println("|");
-        //         // Prints the border between rows
-        //         System.out.println("+---+---+---+");
-        //     }
-        // }
-
- //_______________________________________________________________________________________________________________________
-
-
-        public void invalidInput() {
-            System.out.println("Invalid input, please try again.");
+        public static void invalidInput(String expectedInput) {
+            System.out.println("Blimey! Ye've gone off course. Please enter " + expectedInput);
         }
 
         // Prints a welcome message when the game starts
@@ -105,10 +80,31 @@ public class PrintOut {
 
         }
 
+        /**
+         * A guide for the player to place a piece
+         */
+        public void placementGuide(){
+            System.out.println("Choose where to place yer mark, matey! \n" +
+            "First enter the row (1-3), \n" +
+            "Then enter the column (1-3) for yer desired square. \n \n" +
+            "For example, to place yer mark in the top-left square, enter: 1 and then 1 again \n" +
+            "To place yer mark in the bottom-right square, enter: 3 and then 3 again \n");
+        } 
 
-        public void chooseSymbolMessage(){
-            System.out.println("Choose yer mark, X or O. X always makes the first move! \n" +
-            "Enter 1 for X or 2 for O.");
+
+        public void chooseRow(){
+            System.out.println("What row do ye choose? (1-3)");
+        }
+
+
+        public void chooseColumn(){
+            System.out.println("What column do ye choose? (1-3)");
+        }
+
+
+        public static void chooseSymbolMessage(){
+            System.out.println("Choose yer mark, X or O! \n" +
+            "Enter \n" + "1 for X \n" + "or 2 for O");
         }
 
 
@@ -125,7 +121,6 @@ public class PrintOut {
                 "At least until the next project.");
         }
 
-
         
 
         public void exitMessage() {
@@ -137,6 +132,7 @@ public class PrintOut {
             System.out.println("Arrr! The battle be a draw! No treasure for either of ye! \n");
             
         }
+
 
         public void playAgainMessage() {
             System.out.println("Do ye wish to raise the anchor and play again, or be ye a coward who abandons ship? \n" +
@@ -150,6 +146,16 @@ public class PrintOut {
             System.out.flush();
         }
 
+
+        public void printWinner() { 
+            
+            if (logic.checkWinner() == 'X') {
+                System.out.println("Player " + TicTacSymbol.X + " wins!");
+            } else if (logic.checkWinner() == 'O') {
+                System.out.println("Player " + TicTacSymbol.O + " wins!");
+            
+            }
+        }
 
 
 }

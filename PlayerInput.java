@@ -3,6 +3,8 @@ import java.util.Scanner;
 public class PlayerInput{
     public static String name;
 
+    PrintOut print = new PrintOut();
+
     private final Scanner scanner = new Scanner(System.in);
 
     public String readString() {
@@ -15,7 +17,7 @@ public class PlayerInput{
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid integer.");
+                print.invalidInput("an integer.");
             }
         }
     }
@@ -26,7 +28,7 @@ public class PlayerInput{
             if (input.length() == 1) {
                 return input.charAt(0);
             } else {
-                System.out.println("Invalid input. Please enter X or O.");
+                print.invalidInput("X or O.");
             }
         }
     }
@@ -40,23 +42,24 @@ public class PlayerInput{
             if (name.matches("(?=.*\\p{L})[\\p{L} -]+")) {
                 return name;
             }
-            System.out.println("Name must contain letters only. And/or cannot be empty. Please try again.");
+            print.invalidInput("a proper pirate name, matey! Letters, spaces, and hyphens only.");
         }
     }
 
     public static TicTacSymbol fromInt(int index) {
-        System.out.println("Vill du spela som X eller O? \n 1 - X \n 2 - O"); // temporär print, fixa metod
+        PrintOut.chooseSymbolMessage();
         switch (index) {
             case 1:
                 return TicTacSymbol.X;
             case 2:
                 return TicTacSymbol.O;
             default:
-                throw new IllegalArgumentException("Invalid index for TicTacSymbol: " + index);
+                PrintOut.invalidInput("1 or 2.");
+                throw new IllegalArgumentException(); //
         }
         
-    
     }
+
 
     public void closeScanner() {
             scanner.close();

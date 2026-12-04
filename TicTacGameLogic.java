@@ -24,7 +24,7 @@ public class TicTacGameLogic {
             opponent.setTicTacSymbol(TicTacSymbol.X);
             player.setTicTacSymbol(TicTacSymbol.O);
         } else {
-            print.invalidInput();
+            PrintOut.invalidInput("an integer between 1 and 2.");
             return chosenSymbol(); // Recursive call to prompt for a valid symbol again
         }
         print.theChosenSymbol(symbol);
@@ -138,7 +138,7 @@ public class TicTacGameLogic {
             if (isFull() && checkWinner() == ' ') {
                 print.drawMessage();
             } else {
-                printWinner();
+                print.printWinner();
             }
                 
         }
@@ -177,18 +177,18 @@ public class TicTacGameLogic {
             return true; // All cells are filled
         }
 
-    public void printWinner() { 
-            
-        if (checkWinner() == 'X') {
-                System.out.println("Player " + TicTacSymbol.X + " wins!");
-        } else if (checkWinner() == 'O') {
-                System.out.println("Player " + TicTacSymbol.O + " wins!");
-            
-        }
+
+    public TicTacGameLogic() { // Constructor to initialize the TicTacBoard
+            this.ticBoard = ticBoard;
     }
+
 
     public TicTacGameLogic(TicTacBoard ticBoard) { // Constructor to initialize the TicTacBoard
             this.ticBoard = ticBoard;
+    }
+
+    public TicTacGameLogic() {
+        //TODO Auto-generated constructor stub
     }
 
 
