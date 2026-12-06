@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class PlayerInput{
     public static String name;
 
-    PrintOut print = new PrintOut();
+    //PrintOut print = new PrintOut();
 
     private final Scanner scanner = new Scanner(System.in);
 
