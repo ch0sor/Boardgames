@@ -158,7 +158,11 @@ public class PrintOut {
             "X has met defeat and sunk to Davy Jones' Locker!");
         }
 
-
+        public void printScoreBoard(Player player, Player opponent) {
+            System.out.println("Scoreboard:");
+            System.out.println(player.getName() + ": " + player.getScore());
+            System.out.println(opponent.getName() + ": " + opponent.getScore());
+        }
 
 }
 

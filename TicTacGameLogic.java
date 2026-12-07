@@ -14,7 +14,7 @@ public class TicTacGameLogic {
         // Setter för spelare och motståndares symboler baserat på spelarens val
     public int chosenSymbol() {
         player.setName(input.name); // Set the player's name from input
-        System.out.println(player.getName() + " choose ye symbol: X or O");
+        opponent.setName("Matt"); // Set the opponent's name to "Matt"
         PrintOut.chooseSymbolMessage();
         symbol = PlayerInput.fromInt(input.readInt());
         if (symbol == TicTacSymbol.X) {
@@ -134,6 +134,7 @@ public class TicTacGameLogic {
                         ticBoard.placePiece(row, col, player.getTicTacSymbol());
                         System.out.println("This is where ye placed ye symbol: ");
                         print.printBoard(ticBoard);
+
                         break; // Exit the loop after a valid move
                     } while (true);
                     turnQueue.poll(); // Remove the current player from the queue
@@ -146,12 +147,32 @@ public class TicTacGameLogic {
                 }
             }
 
-            if (isFull() && checkWinner() == ' ') {
+            char winner = checkWinner();
+            if (isFull() && winner == ' ') {
                 print.drawMessage();
             } else {
+                awardWinnerScore(winner);
                 printWinner();
             }
                 
+        }
+
+        void awardWinnerScore(char winningSymbol) {
+            if (winningSymbol == ' ') {
+                return;
+            }
+
+            if (player.getTicTacSymbol() != null
+                    && winningSymbol == player.getTicTacSymbol().getSymbol()) {
+                player.increaseScore();
+                print.printScoreBoard(player, opponent);
+            } else if (opponent.getTicTacSymbol() != null
+                    && winningSymbol == opponent.getTicTacSymbol().getSymbol()) {
+                opponent.increaseScore();
+                print.printScoreBoard(player, opponent);
+            } else {
+                throw new IllegalStateException("Winning symbol is not assigned to a player.");
+            }
         }
         
 
