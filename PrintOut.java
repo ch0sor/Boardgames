@@ -21,25 +21,26 @@ public class PrintOut {
                 computerSymbol = TicTacSymbol.X;
             }
 
-            System.out.println("Yer mark be: " + playerSymbol);
-            System.out.println("Yer rival's mark be: " + computerSymbol);
+            System.out.println("\nYer mark be: " + playerSymbol);
+            System.out.println("Yer rival's mark be: " + computerSymbol + "\n\n");
         }
 
         public void printBoard(TicTacBoard board) {
-            clearTerminal();
             TicTacSymbol[][] boardSize = board.getBoardSize();
             System.out.println("Current Board State:");
-            System.out.println("+---+---+---+");
+            System.out.println("  | C1| C2| C3|");
+            System.out.println("  +---+---+---+");
             for (int i = 0; i < boardSize.length; i++) {
-                System.out.print("| ");
+                System.out.print("R" + (i + 1) + "| ");
                 for (int j = 0; j < boardSize[i].length; j++) {
                     System.out.print(boardSize[i][j].getSymbol() + " | ");
                 }
                 System.out.println();
-                System.out.println("+---+---+---+");
+                System.out.println("  +---+---+---+");
             }
         }
 
+        public String yourTurnMessage = " it's yer turn. Where on the board de ye want to place ye symbol?";
 
         public static void invalidInput(String expectedInput) {
             System.out.println("Blimey! Ye've gone off course. Please enter " + expectedInput);
@@ -47,9 +48,10 @@ public class PrintOut {
 
         // Prints a welcome message when the game starts
         public void welcomeMessage(){
-            System.out.println("Ahoy, ye scallywag! Welcome to our Boardgame Tavern!");
+            clearTerminal();
+            System.out.println("\n\nAhoy, ye scallywag! Welcome to our Boardgame Tavern!");
             name = input.readName("What be yer name, matey? ");
-            System.out.println("\nArrr, " + name + "! That's a mighty fine name!\n");
+            System.out.println("\nArrr, " + name + "! That's a mighty fine name!");
         }
 
 
@@ -66,10 +68,15 @@ public class PrintOut {
         public void gameRules(){
             System.out.println("\nListen up, matey! The rules of the game be simple:\n" +
                 "1. Yer battlefield is a 3x3 grid.\n" +
-                "2. Choose yer mark, X or O. Yer rival takes the remaining mark. X always makes the first move!\n" +
+                "2. Choose yer mark, X or O. Yer rival takes the remaining mark!\n" +
+                "   The odds choose the first move, so be ready to defend yer honor!\n" +
                 "3. Take turns placing yer marks in empty squares.\n" + //Lägg till lite om hur valsystemet funkar
                 "4. The first pirate to get three of their marks in a row (vertically, horizontally, or diagonally) claims victory!\n" +
                 "5. When all nine squares be filled and neither pirate has three in a row, the battle ends in a draw. No treasure for either of ye! \n");
+        }
+
+        public void menuChoiceTwo(){
+            System.out.println("Ye choose to try yer hand at some good'ol Tic-Tac-Toe aye?!");
         }
 
         public void menuChoiceThree(){
@@ -77,17 +84,6 @@ public class PrintOut {
             "There be no game here, matey. Back to the tavern with ye!");
 
         }
-
-        /**
-         * A guide for the player to place a piece
-         */
-        public void placementGuide(){
-            System.out.println("Choose where to place yer mark, matey! \n" +
-            "First enter the row (1-3), \n" +
-            "Then enter the column (1-3) for yer desired square. \n \n" +
-            "For example, to place yer mark in the top-left square, enter: 1 and then 1 again \n" +
-            "To place yer mark in the bottom-right square, enter: 3 and then 3 again \n");
-        } 
 
 
         public void chooseRow(){
@@ -100,9 +96,9 @@ public class PrintOut {
         }
 
 
-        public static void chooseSymbolMessage(){
-            System.out.println("Choose yer mark, X or O! \n" +
-            "Enter \n" + "1 for X \n" + "or 2 for O");
+        public static void chooseSymbolMessage(Player player){
+            System.out.println(player.getName() + " choose yer mark, X or O! \n" +
+            "Enter: \n" + "1 for X \n2 for O\n\n");
         }
 
 
@@ -158,7 +154,11 @@ public class PrintOut {
             "X has met defeat and sunk to Davy Jones' Locker!");
         }
 
-
+        public void printScoreBoard(Player player, Player opponent) {
+            System.out.println("Scoreboard:");
+            System.out.println(player.getName() + ": " + player.getScore());
+            System.out.println(opponent.getName() + ": " + opponent.getScore());
+        }
 
 }
 

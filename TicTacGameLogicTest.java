@@ -46,6 +46,32 @@ public class TicTacGameLogicTest {
         assertEquals('E', gameLogic.checkWinner(), "There should be no winner");
     }
 
+    @Test
+    public void testWinnerScoreIsAwardedToPlayerWithWinningSymbol() {
+        TicTacBoard board = new TicTacBoard();
+        TicTacGameLogic gameLogic = new TicTacGameLogic(board);
+        gameLogic.player.setTicTacSymbol(TicTacSymbol.O);
+        gameLogic.opponent.setTicTacSymbol(TicTacSymbol.X);
+
+        board.startingBoardState();
+        board.placePiece(0, 0, TicTacSymbol.X);
+        board.placePiece(0, 1, TicTacSymbol.X);
+        board.placePiece(0, 2, TicTacSymbol.X);
+        gameLogic.awardWinnerScore(gameLogic.checkWinner());
+
+        assertEquals(0, gameLogic.player.getScore());
+        assertEquals(1, gameLogic.opponent.getScore());
+
+        board.startingBoardState();
+        board.placePiece(1, 0, TicTacSymbol.O);
+        board.placePiece(1, 1, TicTacSymbol.O);
+        board.placePiece(1, 2, TicTacSymbol.O);
+        gameLogic.awardWinnerScore(gameLogic.checkWinner());
+
+        assertEquals(1, gameLogic.player.getScore());
+        assertEquals(1, gameLogic.opponent.getScore());
+    }
+
     // Test to check if the game correctly identifies a draw condition whit the isFull() method
     @Test
     public void testCheckDraw() {

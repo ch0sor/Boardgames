@@ -3,6 +3,7 @@ public class Player{
     private String name;
     private TicTacSymbol symbol;
     private int round;
+    private int score;
 
 
     public Player(String name, TicTacSymbol symbol) {
@@ -23,8 +24,16 @@ public class Player{
         return round;
     }
 
+    public int getScore() {
+        return score;
+    }
+
     public void increaseRound() {
         this.round++;
+    }
+
+    public void increaseScore() {
+        this.score++;
     }
 
     public String setName(String name) {
@@ -40,6 +49,11 @@ public class Player{
     public int setRound(int round) {
         this.round = round;
         return round;
+    }
+
+    public int setScore(int score) {
+        this.score = score;
+        return score;
     }
 
 }

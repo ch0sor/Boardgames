@@ -3,6 +3,7 @@ import java.util.Scanner;
 public class PlayerInput{
     public static String name;
 
+
     //PrintOut print = new PrintOut();
 
     private final Scanner scanner = new Scanner(System.in);
@@ -42,22 +43,29 @@ public class PlayerInput{
             if (name.matches("(?=.*\\p{L})[\\p{L} -]+")) {
                 return name;
             }
-            PrintOut.invalidInput("a proper pirate name, matey! Letters, spaces, and hyphens only.");
+            PrintOut.invalidInput("a proper pirate name, matey! English letters, spaces, and hyphens only.");
         }
     }
 
     public static TicTacSymbol fromInt(int index) {
-        PrintOut.chooseSymbolMessage();
-        switch (index) {
-            case 1:
-                return TicTacSymbol.X;
-            case 2:
-                return TicTacSymbol.O;
-            default:
-                PrintOut.invalidInput("1 or 2.");
-                throw new IllegalArgumentException();
-        }
-        
+        while (true) {
+            switch (index) {
+                case 1:
+                    return TicTacSymbol.X;
+                case 2:
+                    return TicTacSymbol.O;
+                default:
+                    PrintOut.invalidInput("1 or 2.");
+                    index = new PlayerInput().readInt(); // Prompt for input again
+                    break;
+                    //throw new IllegalArgumentException();
+            }
+        } 
+    }
+
+    public void waitForContinue(String prompt) {
+        System.out.print(prompt);
+        scanner.nextLine();
     }
 
 
