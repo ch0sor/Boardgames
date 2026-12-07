@@ -97,12 +97,12 @@ public class PrintOut {
 
 
         public void chooseRow(){
-            System.out.println("What row do ye choose? (1-3)");
+            System.out.println("What row do ye choose? (R 1-3)");
         }
 
 
         public void chooseColumn(){
-            System.out.println("What column do ye choose? (1-3)");
+            System.out.println("What column do ye choose? (C 1-3)");
         }
 
 
