@@ -63,33 +63,36 @@ public class GameMenu {
         } */
         
         public boolean playAgain(){
-            print.playAgainMessage();
-            String answer = input.readString();
-                
-            if(answer.equals("y") || answer.equals("yes")){
-                return true;
-            } else if (answer.equals("n") || answer.equals("no")){
-                backToMenu();
-                return false;
-            } else {
-                PrintOut.invalidInput("Y or N.");
-                playAgain();
-            } 
+            while (true) {
+                print.playAgainMessage();
+                String answer = input.readString();
 
-            return false;
+                if (answer.equalsIgnoreCase("y") || answer.equalsIgnoreCase("yes")) {
+                    return true;
+                } else if (answer.equalsIgnoreCase("n") || answer.equalsIgnoreCase("no")) {
+                    backToMenu();
+                    return false;
+                } else {
+                    PrintOut.invalidInput("Y or N.");
+                }
+            }
         }
 
 
         public void backToMenu(){
-            System.out.println("Do you wish to return to the main menu? Y or N");
-            String answer = input.readString();
-            if(answer.equals("y")|| answer.equals("Y")){
-                print.clearTerminal();
-                gameMenu();
-            } else if (answer.equals("n") || answer.equals("N")){
-                print.exitMessage();
-            } else {
-                PrintOut.invalidInput("Y or N.");
+            while (true) {
+                System.out.println("Do you wish to return to the main menu? Y or N");
+                String answer = input.readString();
+                if (answer.equalsIgnoreCase("y")) {
+                    print.clearTerminal();
+                    gameMenu();
+                    return;
+                } else if (answer.equalsIgnoreCase("n")) {
+                    print.exitMessage();
+                    return;
+                } else {
+                    PrintOut.invalidInput("Y or N.");
+                }
             }
         }
 
