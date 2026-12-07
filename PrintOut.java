@@ -68,12 +68,12 @@ public class PrintOut {
         public void gameRules(){
             clearTerminal();
             System.out.println("\nListen up, matey! The rules of the game be simple:\n" +
-                "1. Yer battlefield is a 3x3 grid.\n" +
-                "2. Choose yer mark, X or O. Yer rival takes the remaining mark!\n" +
-                "   The odds choose the first move, so be ready to defend yer honor!\n" +
-                "3. Take turns placing yer marks in empty squares.\n" + //Lägg till lite om hur valsystemet funkar
-                "4. The first pirate to get three of their marks in a row (vertically, horizontally, or diagonally) claims victory!\n" +
-                "5. When all nine squares be filled and neither pirate has three in a row, the battle ends in a draw. No treasure for either of ye! \n");
+                "  1. Yer battlefield is a 3x3 grid.\n" +
+                "  2. Choose yer mark, X or O. Yer rival takes the remaining mark!\n" +
+                "     The odds choose the first move, so be ready to defend yer honor!\n" +
+                "  3. Take turns placing yer marks in empty squares.\n" + //Lägg till lite om hur valsystemet funkar
+                "  4. The first pirate to get three of their marks in a row (vertically, horizontally, or diagonally) claims victory!\n" +
+                "  5. When all nine squares be filled and neither pirate has three in a row, the battle ends in a draw. No treasure for either of ye! \n");
         }
 
         public void menuChoiceTwo(){
@@ -108,10 +108,10 @@ public class PrintOut {
         public void creatorInfo() {
             clearTerminal();
         System.out.println("This game was forged by a crew of four weary pirates:\n" +
-                "1. Ardi the Merciless\n" +
-                "2. Damian the Doomed\n" +
-                "3. Cajsa the Cursed\n" +
-                "4. Shipwrecked Sam\n" +
+                "  1. Ardi the Merciless\n" +
+                "  2. Damian the Doomed\n" +
+                "  3. Cajsa the Cursed\n" +
+                "  4. Shipwrecked Sam\n" +
                 "\nThey sailed through endless bugs, stormy deadlines,\n" +
                 "and treacherous seas of Java code.\n" +
                 "They gave their blood, sweat, tears, and sanity.\n" +
