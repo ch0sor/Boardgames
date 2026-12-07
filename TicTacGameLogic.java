@@ -117,14 +117,25 @@ public class TicTacGameLogic {
                 print.printBoard(ticBoard);
 
                 if (turnQueue.peek() == player) {// Get the current player from the queue
-                    System.out.println(player.getName() + " it's yeerr turn. Where on the board de ye want to place ye symbol? Choose a row and a column (1-3):");
-                    System.out.print("Choose row (1-3): ");
-                    int row = input.readInt() - 1; // Convert to 0-based index
-                    System.out.print("Choose column (1-3): ");
-                    int col = input.readInt() - 1; // Convert to 0-based index
-                    ticBoard.placePiece(row, col, player.getTicTacSymbol());
-                    System.out.println("This is where ye placed ye symbol: ");
-                    print.printBoard(ticBoard);
+                    do {
+                        System.out.println(player.getName() + " it's yeerr turn. Where on the board de ye want to place ye symbol? Choose a row and a column (1-3):");
+                        System.out.print("Choose row (1-3): ");
+                        int row = input.readInt() - 1; // Convert to 0-based index
+                        System.out.print("Choose column (1-3): ");
+                        int col = input.readInt() - 1; // Convert to 0-based index
+                        if (row < 0 || row > 2 || col < 0 || col > 2) {
+                            System.out.println("Invalid input. Please choose a row and column between 1 and 3.");
+                            continue; // Prompt for input again
+                        }
+                        if (ticBoard.boardSize[row][col] != TicTacSymbol.E) {
+                            System.out.println("That cell is already occupied. Please choose another cell.");
+                            continue; // Prompt for input again
+                        }
+                        ticBoard.placePiece(row, col, player.getTicTacSymbol());
+                        System.out.println("This is where ye placed ye symbol: ");
+                        print.printBoard(ticBoard);
+                        break; // Exit the loop after a valid move
+                    } while (true);
                     turnQueue.poll(); // Remove the current player from the queue
                 } 
                 checkWinner();
