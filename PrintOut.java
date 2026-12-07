@@ -43,7 +43,7 @@ public class PrintOut {
         public String yourTurnMessage = " it's yer turn. Where on the board de ye want to place ye symbol?";
 
         public static void invalidInput(String expectedInput) {
-            System.out.println("Blimey! Ye've gone off course. Please enter " + expectedInput);
+            System.out.println("\nBlimey! Ye've gone off course. Please enter " + expectedInput);
         }
 
         // Prints a welcome message when the game starts
@@ -66,6 +66,7 @@ public class PrintOut {
 
 
         public void gameRules(){
+            clearTerminal();
             System.out.println("\nListen up, matey! The rules of the game be simple:\n" +
                 "1. Yer battlefield is a 3x3 grid.\n" +
                 "2. Choose yer mark, X or O. Yer rival takes the remaining mark!\n" +
@@ -76,11 +77,13 @@ public class PrintOut {
         }
 
         public void menuChoiceTwo(){
-            System.out.println("Ye choose to try yer hand at some good'ol Tic-Tac-Toe aye?!");
+            clearTerminal();
+            System.out.println("\nYe choose to try yer hand at some good'ol Tic-Tac-Toe aye?!");
         }
 
         public void menuChoiceThree(){
-            System.out.println("Blimey! The developers sank before they could finish this ship.\n" +
+            clearTerminal();
+            System.out.println("\nBlimey! The developers sank before they could finish this ship.\n" +
             "There be no game here, matey. Back to the tavern with ye!");
 
         }
@@ -103,6 +106,7 @@ public class PrintOut {
 
 
         public void creatorInfo() {
+            clearTerminal();
         System.out.println("This game was forged by a crew of four weary pirates:\n" +
                 "1. Ardi the Merciless\n" +
                 "2. Damian the Doomed\n" +
@@ -118,18 +122,18 @@ public class PrintOut {
         
 
         public void exitMessage() {
-            System.out.println("Ye be abandoning ship, eh? Farewell, ye landlubber! May the winds be ever in yer favor!");
+            System.out.println("\nYe be abandoning ship, eh? Farewell, ye landlubber! May the winds be ever in yer favor!");
         }
 
 
         public void drawMessage() {
-            System.out.println("Arrr! The battle be a draw! No treasure for either of ye! \n");
+            System.out.println("\nArrr! The battle be a draw! No treasure for either of ye! \n");
             
         }
 
 
         public void playAgainMessage() {
-            System.out.println("Do ye wish to raise the anchor and play again, or be ye a coward who abandons ship? \n" +
+            System.out.println("\n\nDo ye wish to raise the anchor and play again, or be ye a coward who abandons ship? \n" +
             "Y or N");
 
         }
@@ -143,15 +147,15 @@ public class PrintOut {
 
 
         public void winnerX (){
-            System.out.println("Raise the Jolly Roger!\n" +
+            System.out.println("\nRaise the Jolly Roger!\n" +
             "X has conquered the seas and claimed the treasure!\n" +
-            "O has met defeat and sunk to Davy Jones' Locker!");
+            "O has met defeat and sunk to Davy Jones' Locker!!\n\n");
         }
 
         public void winnerO(){
-            System.out.println("Raise the Jolly Roger!\n" +
+            System.out.println("\nRaise the Jolly Roger!\n" +
             "O has conquered the seas and claimed the treasure!\n" +
-            "X has met defeat and sunk to Davy Jones' Locker!");
+            "X has met defeat and sunk to Davy Jones' Locker!\n\n");
         }
 
         public void printScoreBoard(Player player, Player opponent) {

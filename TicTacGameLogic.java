@@ -117,7 +117,7 @@ public class TicTacGameLogic {
                 turnQueue.offer(contestens.get(1));
 
                 print.clearTerminal();
-                
+
                 System.out.println("\nThis is the updated board now ");
                 print.printBoard(ticBoard);
 
@@ -125,10 +125,10 @@ public class TicTacGameLogic {
 
                 if (turnQueue.peek() == player) {// Get the current player from the queue
                     do {
-                        System.out.println(player.getName() + " it's yeerr turn. Where on the board de ye want to place ye symbol?");
-                        System.out.print("Choose row (R 1-3): ");
+                        System.out.println(player.getName() + " it's yeerr turn. Where on the board de ye want to place ye symbol? \nDon't panic! First youu need to choose your row, then you will get to choose your column!");
+                        System.out.print("Choose row (1-3): ");
                         int row = input.readInt() - 1; // Convert to 0-based index
-                        System.out.print("Choose column (C 1-3): ");
+                        System.out.print("Choose column (1-3): ");
                         int col = input.readInt() - 1; // Convert to 0-based index
                         if (row < 0 || row > 2 || col < 0 || col > 2) {
                             System.out.println("Invalid input. Please choose a row and column between 1 and 3.");
