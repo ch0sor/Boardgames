@@ -13,26 +13,26 @@ public class TicTacGameLogic {
 
         // Setter för spelare och motståndares symboler baserat på spelarens val
         public int chosenSymbol() {
-        print.clearTerminal();
-        print.menuChoiceTwo();
-        player.setName(input.name); // Set the player's name from input
-        opponent.setName("Matt"); // Set the opponent's name to "Matt"
-        PrintOut.chooseSymbolMessage();
-        symbol = PlayerInput.fromInt(input.readInt());
-        if (symbol == TicTacSymbol.X) {
-            player.setTicTacSymbol(TicTacSymbol.X);
-            opponent.setTicTacSymbol(TicTacSymbol.O);
-        } else if (symbol == TicTacSymbol.O) {
-            opponent.setTicTacSymbol(TicTacSymbol.X);
-            player.setTicTacSymbol(TicTacSymbol.O);
-        } else {
-            PrintOut.invalidInput("an integer between 1 and 2.");
-            return chosenSymbol(); // Recursive call to prompt for a valid symbol again
-        }
-        print.theChosenSymbol(symbol);
-        input.waitForContinue("Press Enter to continue...");
-        print.clearTerminal();
-        return 0; // Returnerar 0 för att indikera att metoden har körts klart. Kan ändras beroende på behov.
+            print.clearTerminal();
+            print.menuChoiceTwo();
+            player.setName(input.name); // Set the player's name from input
+            opponent.setName("Davy Jones"); // Set the opponent's name to "Davy Jones"
+            PrintOut.chooseSymbolMessage(player);
+            symbol = PlayerInput.fromInt(input.readInt());
+            if (symbol == TicTacSymbol.X) {
+                player.setTicTacSymbol(TicTacSymbol.X);
+                opponent.setTicTacSymbol(TicTacSymbol.O);
+            } else if (symbol == TicTacSymbol.O) {
+                opponent.setTicTacSymbol(TicTacSymbol.X);
+                player.setTicTacSymbol(TicTacSymbol.O);
+            } else {
+                PrintOut.invalidInput("an integer between 1 and 2.");
+                return chosenSymbol(); // Recursive call to prompt for a valid symbol again
+            }
+            print.theChosenSymbol(symbol);
+            input.waitForContinue("Press Enter to continue...");
+            print.clearTerminal();
+            return 0; // Returnerar 0 för att indikera att metoden har körts klart. Kan ändras beroende på behov.
     }
 
         /**
@@ -105,11 +105,10 @@ public class TicTacGameLogic {
             List<Player> contestens = new ArrayList<>();
             contestens.add(player);
             contestens.add(opponent);
-            print.placementGuide();
-            print.clearTerminal();
+            
             // Shuffle the turn queue to randomize the order of turns
             java.util.Collections.shuffle(contestens);
-            System.out.println("\n\nTurn order: " + contestens.get(0).getName() + " goes first.");
+            System.out.println("\n\nTurn order:\n" + contestens.get(0).getName() + " goes first.\n");
 
             Queue<Player> turnQueue = new LinkedList<>(); // Use a queue to manage turns
             // Loop through the turn queue until a winner is found or the board is full
@@ -128,10 +127,10 @@ public class TicTacGameLogic {
 
                 if (turnQueue.peek() == player) {// Get the current player from the queue
                     do {
-                        System.out.println(player.getName() + " it's yeerr turn. Where on the board de ye want to place ye symbol? Choose a row and a column (1-3):");
-                        System.out.print("Choose row (1-3): ");
+                        System.out.println(player.getName() + " it's yeerr turn. Where on the board de ye want to place ye symbol?");
+                        System.out.print("Choose row (R 1-3): ");
                         int row = input.readInt() - 1; // Convert to 0-based index
-                        System.out.print("Choose column (1-3): ");
+                        System.out.print("Choose column (C 1-3): ");
                         int col = input.readInt() - 1; // Convert to 0-based index
                         if (row < 0 || row > 2 || col < 0 || col > 2) {
                             System.out.println("Invalid input. Please choose a row and column between 1 and 3.");
@@ -184,21 +183,7 @@ public class TicTacGameLogic {
                 throw new IllegalStateException("Winning symbol is not assigned to a player.");
             }
         }
-        
 
-        /*public TicTacSymbol playSingleRound(){ 
-            print.printBoard(ticBoard);
-            // X places piece
-         
-            print.printBoard(ticBoard);
-            checkWinner();
-            // O places piece
-          
-            print.printBoard(ticBoard);
-
-            checkWinner();
-            return null;
-        }  */
 
         public void printWinner() { 
                 if (checkWinner() == 'X') {

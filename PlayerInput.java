@@ -49,7 +49,6 @@ public class PlayerInput{
 
     public static TicTacSymbol fromInt(int index) {
         while (true) {
-            PrintOut.chooseSymbolMessage();
             switch (index) {
                 case 1:
                     return TicTacSymbol.X;

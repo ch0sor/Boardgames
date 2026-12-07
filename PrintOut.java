@@ -48,9 +48,10 @@ public class PrintOut {
 
         // Prints a welcome message when the game starts
         public void welcomeMessage(){
-            System.out.println("Ahoy, ye scallywag! Welcome to our Boardgame Tavern!");
+            clearTerminal();
+            System.out.println("\n\nAhoy, ye scallywag! Welcome to our Boardgame Tavern!");
             name = input.readName("What be yer name, matey? ");
-            System.out.println("\nArrr, " + name + "! That's a mighty fine name!\n");
+            System.out.println("\nArrr, " + name + "! That's a mighty fine name!");
         }
 
 
@@ -84,18 +85,6 @@ public class PrintOut {
 
         }
 
-        /**
-         * A guide for the player to place a piece
-         */
-        public void placementGuide(){
-            System.out.println("How to place yer mark! \n" +
-            "First enter the row (1-3), \n" +
-            "Then enter the column (1-3) for yer desired square. \n \n" +
-            "For example, to place yer mark in the top-left square, enter: 1 and then 1 again \n" +
-            "To place yer mark in the bottom-right square, enter: 3 and then 3 again \n");
-            input.waitForContinue("Now.. press Enter to start the game!..");
-        } 
-
 
         public void chooseRow(){
             System.out.println("What row do ye choose? (1-3)");
@@ -107,8 +96,8 @@ public class PrintOut {
         }
 
 
-        public static void chooseSymbolMessage(){
-            System.out.println("choose yer mark, X or O! \n" +
+        public static void chooseSymbolMessage(Player player){
+            System.out.println(player.getName() + " choose yer mark, X or O! \n" +
             "Enter: \n" + "1 for X \n2 for O\n\n");
         }
 
