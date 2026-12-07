@@ -31,7 +31,6 @@ public class TicTacGameLogic {
             }
             print.theChosenSymbol(symbol);
             input.waitForContinue("Press Enter to continue...");
-            print.clearTerminal();
             return 0; // Returnerar 0 för att indikera att metoden har körts klart. Kan ändras beroende på behov.
     }
 
@@ -109,7 +108,7 @@ public class TicTacGameLogic {
             // Shuffle the turn queue to randomize the order of turns
             java.util.Collections.shuffle(contestens);
             System.out.println("\n\nTurn order:\n" + contestens.get(0).getName() + " goes first.\n");
-
+            
             Queue<Player> turnQueue = new LinkedList<>(); // Use a queue to manage turns
             // Loop through the turn queue until a winner is found or the board is full
             while (checkWinner() == ' ' && !isFull()) {
@@ -117,9 +116,8 @@ public class TicTacGameLogic {
                 turnQueue.offer(contestens.get(0));
                 turnQueue.offer(contestens.get(1));
 
-                input.waitForContinue("Press Enter to continue");
                 print.clearTerminal();
-
+                
                 System.out.println("\nThis is the updated board now ");
                 print.printBoard(ticBoard);
 
