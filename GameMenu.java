@@ -32,6 +32,9 @@ public class GameMenu {
                 case 5:
                     print.exitMessage();
                     break;
+                default:
+                    PrintOut.invalidInput("1, 2, 3, 4, or 5.");
+                    gameMenu();
             }
 
         }

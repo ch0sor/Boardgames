@@ -106,7 +106,6 @@ public class TicTacGameLogic {
             contestens.add(player);
             contestens.add(opponent);
             print.placementGuide();
-            input.waitForContinue("Press Enter to start the game...");
             print.clearTerminal();
             // Shuffle the turn queue to randomize the order of turns
             java.util.Collections.shuffle(contestens);

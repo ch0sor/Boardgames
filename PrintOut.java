@@ -28,14 +28,15 @@ public class PrintOut {
         public void printBoard(TicTacBoard board) {
             TicTacSymbol[][] boardSize = board.getBoardSize();
             System.out.println("Current Board State:");
-            System.out.println("+---+---+---+");
+            System.out.println("  | C1| C2| C3|");
+            System.out.println("  +---+---+---+");
             for (int i = 0; i < boardSize.length; i++) {
-                System.out.print("| ");
+                System.out.print("R" + (i + 1) + "| ");
                 for (int j = 0; j < boardSize[i].length; j++) {
                     System.out.print(boardSize[i][j].getSymbol() + " | ");
                 }
                 System.out.println();
-                System.out.println("+---+---+---+");
+                System.out.println("  +---+---+---+");
             }
         }
 
