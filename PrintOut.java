@@ -21,12 +21,11 @@ public class PrintOut {
                 computerSymbol = TicTacSymbol.X;
             }
 
-            System.out.println("Yer mark be: " + playerSymbol);
-            System.out.println("Yer rival's mark be: " + computerSymbol);
+            System.out.println("\nYer mark be: " + playerSymbol);
+            System.out.println("Yer rival's mark be: " + computerSymbol + "\n\n");
         }
 
         public void printBoard(TicTacBoard board) {
-            clearTerminal();
             TicTacSymbol[][] boardSize = board.getBoardSize();
             System.out.println("Current Board State:");
             System.out.println("+---+---+---+");
@@ -40,6 +39,7 @@ public class PrintOut {
             }
         }
 
+        public String yourTurnMessage = " it's yer turn. Where on the board de ye want to place ye symbol?";
 
         public static void invalidInput(String expectedInput) {
             System.out.println("Blimey! Ye've gone off course. Please enter " + expectedInput);
@@ -66,10 +66,15 @@ public class PrintOut {
         public void gameRules(){
             System.out.println("\nListen up, matey! The rules of the game be simple:\n" +
                 "1. Yer battlefield is a 3x3 grid.\n" +
-                "2. Choose yer mark, X or O. Yer rival takes the remaining mark. X always makes the first move!\n" +
+                "2. Choose yer mark, X or O. Yer rival takes the remaining mark!\n" +
+                "   The odds choose the first move, so be ready to defend yer honor!\n" +
                 "3. Take turns placing yer marks in empty squares.\n" + //Lägg till lite om hur valsystemet funkar
                 "4. The first pirate to get three of their marks in a row (vertically, horizontally, or diagonally) claims victory!\n" +
                 "5. When all nine squares be filled and neither pirate has three in a row, the battle ends in a draw. No treasure for either of ye! \n");
+        }
+
+        public void menuChoiceTwo(){
+            System.out.println("Ye choose to try yer hand at some good'ol Tic-Tac-Toe aye?!");
         }
 
         public void menuChoiceThree(){
@@ -82,11 +87,12 @@ public class PrintOut {
          * A guide for the player to place a piece
          */
         public void placementGuide(){
-            System.out.println("Choose where to place yer mark, matey! \n" +
+            System.out.println("How to place yer mark! \n" +
             "First enter the row (1-3), \n" +
             "Then enter the column (1-3) for yer desired square. \n \n" +
             "For example, to place yer mark in the top-left square, enter: 1 and then 1 again \n" +
             "To place yer mark in the bottom-right square, enter: 3 and then 3 again \n");
+            input.waitForContinue("Now.. press Enter to start the game!..");
         } 
 
 
@@ -101,8 +107,8 @@ public class PrintOut {
 
 
         public static void chooseSymbolMessage(){
-            System.out.println("Choose yer mark, X or O! \n" +
-            "Enter \n" + "1 for X \n" + "or 2 for O");
+            System.out.println("choose yer mark, X or O! \n" +
+            "Enter: \n" + "1 for X \n2 for O\n\n");
         }
 
 

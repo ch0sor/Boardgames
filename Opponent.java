@@ -10,6 +10,8 @@ import java.util.Random;
  * spaces on the game board.
  */
 public class Opponent extends Player {
+
+    PlayerInput input = new PlayerInput();
     
     private final Random random;
 
@@ -59,7 +61,6 @@ public class Opponent extends Player {
 
         // Place the opponent's symbol on the chosen position using placePiece method from TicTacBoard
         board.placePiece(row, col, getTicTacSymbol());
-
         // Return the chosen board position
         return chosenPosition;
     }

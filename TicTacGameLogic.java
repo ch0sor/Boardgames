@@ -9,10 +9,12 @@ public class TicTacGameLogic {
     TicTacBoard ticBoard;
     TicTacSymbol symbol;
     Player player = new Player(input.name, symbol);
-    Opponent opponent = new Opponent("Matt", symbol);
+    Opponent opponent = new Opponent("Davy Jones", symbol);
 
         // Setter för spelare och motståndares symboler baserat på spelarens val
-    public int chosenSymbol() {
+        public int chosenSymbol() {
+        print.clearTerminal();
+        print.menuChoiceTwo();
         player.setName(input.name); // Set the player's name from input
         opponent.setName("Matt"); // Set the opponent's name to "Matt"
         PrintOut.chooseSymbolMessage();
@@ -28,6 +30,8 @@ public class TicTacGameLogic {
             return chosenSymbol(); // Recursive call to prompt for a valid symbol again
         }
         print.theChosenSymbol(symbol);
+        input.waitForContinue("Press Enter to continue...");
+        print.clearTerminal();
         return 0; // Returnerar 0 för att indikera att metoden har körts klart. Kan ändras beroende på behov.
     }
 
@@ -101,10 +105,12 @@ public class TicTacGameLogic {
             List<Player> contestens = new ArrayList<>();
             contestens.add(player);
             contestens.add(opponent);
-
+            print.placementGuide();
+            input.waitForContinue("Press Enter to start the game...");
+            print.clearTerminal();
             // Shuffle the turn queue to randomize the order of turns
             java.util.Collections.shuffle(contestens);
-            System.out.println("Turn order: " + contestens.get(0).getName() + " goes first.");
+            System.out.println("\n\nTurn order: " + contestens.get(0).getName() + " goes first.");
 
             Queue<Player> turnQueue = new LinkedList<>(); // Use a queue to manage turns
             // Loop through the turn queue until a winner is found or the board is full
@@ -113,8 +119,13 @@ public class TicTacGameLogic {
                 turnQueue.offer(contestens.get(0));
                 turnQueue.offer(contestens.get(1));
 
-                System.out.println("This is ye board now ");
+                input.waitForContinue("Press Enter to continue");
+                print.clearTerminal();
+
+                System.out.println("\nThis is the updated board now ");
                 print.printBoard(ticBoard);
+
+                //Inpiut to start game and then use print.clearTerminal(); in the loop to clear before every turn.
 
                 if (turnQueue.peek() == player) {// Get the current player from the queue
                     do {
@@ -141,7 +152,7 @@ public class TicTacGameLogic {
                 } 
                 checkWinner();
                 if (turnQueue.peek() == opponent) {
-                    System.out.println("Is yeer opponent's" + player.getName() + " turn.");
+                    System.out.println("\n\nIs yeer opponent's " + opponent.getName() + " turn.");
                     opponent.chooseMove(ticBoard);
                     turnQueue.poll(); // Remove the current player from the queue
                 }

@@ -3,6 +3,7 @@ import java.util.Scanner;
 public class PlayerInput{
     public static String name;
 
+
     //PrintOut print = new PrintOut();
 
     private final Scanner scanner = new Scanner(System.in);
@@ -61,6 +62,11 @@ public class PlayerInput{
                     //throw new IllegalArgumentException();
             }
         } 
+    }
+
+    public void waitForContinue(String prompt) {
+        System.out.print(prompt);
+        scanner.nextLine();
     }
 
 
