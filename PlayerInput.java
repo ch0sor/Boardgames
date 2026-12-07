@@ -47,17 +47,20 @@ public class PlayerInput{
     }
 
     public static TicTacSymbol fromInt(int index) {
-        PrintOut.chooseSymbolMessage();
-        switch (index) {
-            case 1:
-                return TicTacSymbol.X;
-            case 2:
-                return TicTacSymbol.O;
-            default:
-                PrintOut.invalidInput("1 or 2.");
-                throw new IllegalArgumentException();
-        }
-        
+        while (true) {
+            PrintOut.chooseSymbolMessage();
+            switch (index) {
+                case 1:
+                    return TicTacSymbol.X;
+                case 2:
+                    return TicTacSymbol.O;
+                default:
+                    PrintOut.invalidInput("1 or 2.");
+                    index = new PlayerInput().readInt(); // Prompt for input again
+                    break;
+                    //throw new IllegalArgumentException();
+            }
+        } 
     }
 
 
