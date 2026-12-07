@@ -43,7 +43,7 @@ public class PlayerInput{
             if (name.matches("(?=.*\\p{L})[\\p{L} -]+")) {
                 return name;
             }
-            PrintOut.invalidInput("a proper pirate name, matey! Letters, spaces, and hyphens only.");
+            PrintOut.invalidInput("a proper pirate name, matey! English letters, spaces, and hyphens only.");
         }
     }
 
