@@ -24,7 +24,7 @@ public class TicTacBoard extends Board{
     *Method to place a piece on the board if the move is valid
     */
     @Override
-    void placePiece(int row, int col, TicTacSymbol symbol) { //Något här stämmer ej MVH Cajsa
+    void placePiece(int row, int col, TicTacSymbol symbol) {
         if (isPiecePlacedValid(row, col)) {
             boardSize[row][col] = symbol;
         }
